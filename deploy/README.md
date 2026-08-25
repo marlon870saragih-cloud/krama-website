@@ -6,16 +6,30 @@ aplikasi di `/var/www/krama`.
 
 ## Cara deploy
 
-Dari Windows, di folder proyek:
+Ada dua jalur yang hasilnya sama. Pilih salah satu — jangan tertukar mesinnya,
+karena `.ps1` hanya jalan di PowerShell dan `.sh` hanya jalan di bash VM.
+
+### Jalur A — satu perintah dari Windows
+
+Buka **PowerShell di Windows**, di folder proyek:
 
     .\deploy\deploy.ps1
 
-Skrip itu commit-check, push ke GitHub, lalu menyuruh VM menarik kode dan
-build sendiri.
+Skrip itu memeriksa working tree bersih, push ke GitHub, lalu menyuruh VM
+menarik kode dan build sendiri. Tidak perlu membuka PuTTY.
 
-Kalau sudah berada di dalam VM, langsung saja:
+### Jalur B — dua langkah, kalau lebih suka lewat PuTTY
+
+Pertama **di Windows**, kirim kodenya ke GitHub:
+
+    git push origin main
+
+Lalu **di VM** (PuTTY), tarik dan deploy:
 
     sudo bash /var/www/krama/deploy/deploy.sh
+
+Jangan menjalankan `deploy.ps1` di dalam VM. Bash akan menelan backslash-nya
+dan memberi pesan membingungkan seperti `.deploydeploy.ps1: command not found`.
 
 ## Kenapa skrip ini tidak menyentuh nginx
 
