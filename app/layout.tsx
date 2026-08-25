@@ -1,0 +1,62 @@
+import type { Metadata, Viewport } from "next";
+import { Geist, Geist_Mono } from "next/font/google";
+import "./globals.css";
+import { Navbar } from "@/components/layout/Navbar";
+import { LocaleProvider } from "@/lib/i18n";
+import { ScreenNavProvider } from "@/components/experience/ScreenNavProvider";
+import { site } from "@/lib/site";
+import { pageMetadata } from "@/lib/seo";
+
+const geistSans = Geist({
+  variable: "--font-geist-sans",
+  subsets: ["latin"],
+  display: "swap",
+});
+
+const geistMono = Geist_Mono({
+  variable: "--font-geist-mono",
+  subsets: ["latin"],
+  display: "swap",
+});
+
+export const metadata: Metadata = {
+  metadataBase: new URL(site.url),
+  ...pageMetadata({
+    title: site.name,
+    // The homepage carries the brand line rather than the "Page — KRAMA" pattern.
+    fullTitle: `${site.name} — Studio Teknologi Digital & Solusi AI`,
+    description: site.description,
+    path: "/",
+  }),
+};
+
+export const viewport: Viewport = {
+  themeColor: "#080808",
+  colorScheme: "dark",
+};
+
+export default function RootLayout({ children }: LayoutProps<"/">) {
+  return (
+    <html
+      lang="id"
+      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+    >
+      <body className="bg-ink text-ivory flex h-full flex-col">
+        <a
+          href="#main"
+          className="focus:bg-ink-raised focus:text-ivory sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-100 focus:rounded-none focus:px-4 focus:py-2"
+        >
+          Skip to content
+        </a>
+        <LocaleProvider>
+          <ScreenNavProvider>
+            <Navbar />
+            <main id="main" className="flex-1">
+              {children}
+            </main>
+          </ScreenNavProvider>
+        </LocaleProvider>
+      </body>
+    </html>
+  );
+}

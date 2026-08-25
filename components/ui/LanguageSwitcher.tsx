@@ -1,0 +1,37 @@
+"use client";
+
+import { useLocale } from "@/lib/i18n";
+
+export function LanguageSwitcher({
+  className = "",
+  ...rest
+}: React.HTMLAttributes<HTMLDivElement>) {
+  const { locale, setLocale, dict } = useLocale();
+
+  return (
+    <div
+      role="group"
+      aria-label={dict.language.id === "ID" ? "Bahasa" : "Language"}
+      className={`flex items-center gap-1 font-mono text-[0.7rem] tracking-[0.2em] uppercase ${className}`}
+      {...rest}
+    >
+      {(["id", "en"] as const).map((code, i) => (
+        <span key={code} className="flex items-center gap-1">
+          {i > 0 && <span className="text-ivory-faint" aria-hidden="true">/</span>}
+          <button
+            type="button"
+            onClick={() => setLocale(code)}
+            aria-pressed={locale === code}
+            className={
+              locale === code
+                ? "text-gold"
+                : "text-ivory-dim hover:text-ivory transition-colors"
+            }
+          >
+            {dict.language[code]}
+          </button>
+        </span>
+      ))}
+    </div>
+  );
+}

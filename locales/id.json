@@ -1,0 +1,180 @@
+{
+  "common": {
+    "menu": "Menu",
+    "close": "Tutup",
+    "rights": "Seluruh hak cipta dilindungi."
+  },
+  "nav": {
+    "home": "Beranda",
+    "work": "Karya",
+    "services": "Layanan",
+    "ai": "AI",
+    "contact": "Kontak",
+    "startProject": "Mulai Proyek"
+  },
+  "hero": {
+    "headline": [
+      "Kami mengubah",
+      "ide menjadi",
+      "pengalaman",
+      "digital."
+    ],
+    "description": "Kami menciptakan website, aplikasi, dan pengalaman digital cerdas untuk bisnis yang siap berkembang.",
+    "primaryCta": "Mulai Proyek",
+    "secondaryCta": "Jelajahi"
+  },
+  "work": {
+    "title": "Karya Terpilih",
+    "intro": "Beberapa produk dan pengalaman digital yang telah kami bangun.",
+    "visit": "Kunjungi Website",
+    "projects": {
+      "tribuana-agency": {
+        "category": "Website Korporat · Maritim",
+        "description": "Platform layanan keagenan dan operasional maritim."
+      },
+      "maritim-suite": {
+        "category": "Platform Digital · Maritim",
+        "description": "Platform digital untuk operasional maritim yang dirancang mengelola dokumen, port call, data kapal, dan workflow operasional."
+      },
+      "salindia": {
+        "category": "Produk Digital",
+        "description": "Generator presentasi berbasis AI yang membantu mengubah data dan materi menjadi presentasi profesional."
+      }
+    },
+    "prev": "Sebelumnya",
+    "next": "Berikutnya",
+    "previewPending": "Pratinjau segera hadir",
+    "imageAlt": "Cuplikan situs {name}"
+  },
+  "services": {
+    "title": "Apa Yang Bisa Kami Bangun?",
+    "intro": "Empat kemampuan inti yang membawa ide Anda dari gagasan menjadi sistem yang bekerja.",
+    "viewDetail": "Lihat Detail",
+    "items": {
+      "website": {
+        "title": "Website",
+        "summary": "Website premium yang dirancang berdasarkan brand, audiens, dan tujuan bisnis Anda.",
+        "detail": "Mulai dari website korporat, landing page premium, hingga website bisnis kustom — dibangun dengan performa, SEO, dan kualitas visual sebagai prioritas."
+      },
+      "application": {
+        "title": "Aplikasi",
+        "summary": "Aplikasi digital yang dirancang mengikuti cara bisnis Anda benar-benar bekerja.",
+        "detail": "Aplikasi web, sistem internal, dashboard, dan platform digital kustom yang disesuaikan dengan alur kerja tim Anda, bukan sebaliknya."
+      },
+      "ai": {
+        "title": "Solusi AI",
+        "summary": "AI yang dirancang untuk membantu proses bisnis, bukan sekadar chatbot.",
+        "detail": "Integrasi AI, asisten cerdas, pemrosesan dokumen, dan workflow berbasis AI yang dirancang di sekitar kebutuhan operasional Anda."
+      },
+      "agentic": {
+        "title": "Agentic AI",
+        "summary": "AI agent yang dapat memahami konteks, mengambil tindakan, dan menjalankan workflow tertentu.",
+        "detail": "Kami membantu Anda mengeksplorasi di mana AI agent dapat berperan dalam bisnis Anda — dimulai dari percakapan, bukan asumsi."
+      }
+    }
+  },
+  "ai": {
+    "headline": "Apa Yang Bisa Dilakukan AI Agent Untuk Bisnis Anda?",
+    "supporting": "Setiap bisnis memiliki pekerjaan berulang, kesenjangan informasi, dan proses yang menghabiskan waktu. Kami membantu menemukan bagian mana yang berpotensi diubah menjadi workflow berbasis AI.",
+    "storyLabel": "Bagaimana AI Agent Bekerja",
+    "story": [
+      "Masalah Bisnis",
+      "Informasi",
+      "AI Agent",
+      "Alat",
+      "Tindakan",
+      "Hasil"
+    ],
+    "viewDetail": "Lihat Detail",
+    "detailLabels": {
+      "problem": "Masalah",
+      "workflow": "Kemungkinan Workflow",
+      "role": "Potensi Peran AI",
+      "nextStep": "Langkah Berikutnya"
+    },
+    "cta": "Ceritakan Masalah Bisnis Anda",
+    "useCases": {
+      "customerService": {
+        "title": "AI Customer Service",
+        "description": "AI agent untuk menjawab pertanyaan pelanggan dan membantu customer service.",
+        "problem": "Pertanyaan pelanggan yang berulang menumpuk dan memperlambat respons tim.",
+        "workflow": "Agent menjawab pertanyaan umum secara langsung, lalu meneruskan kasus kompleks ke tim manusia lengkap dengan konteks percakapan.",
+        "role": "Menjadi lapisan respons pertama yang konsisten dan tersedia kapan saja.",
+        "nextStep": "Diskusikan alur percakapan dan sumber informasi yang ingin dihubungkan."
+      },
+      "sales": {
+        "title": "AI Sales Agent",
+        "description": "Membantu menangani inquiry, mengkualifikasi calon pelanggan dan follow-up.",
+        "problem": "Lead masuk namun tidak semua sempat ditindaklanjuti tepat waktu.",
+        "workflow": "Agent menyaring dan mengkualifikasi lead, menjawab pertanyaan awal, lalu menjadwalkan follow-up untuk tim sales.",
+        "role": "Menjaga momentum percakapan sebelum tim sales turun tangan.",
+        "nextStep": "Petakan tahapan kualifikasi lead yang ingin diotomasi."
+      },
+      "document": {
+        "title": "AI Document Agent",
+        "description": "Membaca dokumen, mengambil informasi, mengklasifikasikan data dan membantu workflow.",
+        "problem": "Dokumen dalam jumlah besar diproses secara manual dan memakan waktu tim.",
+        "workflow": "Agent membaca dan mengekstrak data penting, mengklasifikasikan dokumen, lalu menyiapkan ringkasan untuk ditinjau tim.",
+        "role": "Mempercepat tahap awal pemrosesan dokumen sebelum keputusan manusia diambil.",
+        "nextStep": "Bagikan contoh jenis dokumen yang paling sering diproses."
+      },
+      "reporting": {
+        "title": "AI Reporting Agent",
+        "description": "Mengumpulkan informasi dari sumber yang terhubung dan membantu menghasilkan laporan.",
+        "problem": "Menyusun laporan rutin memakan waktu dan rawan tertinggal.",
+        "workflow": "Agent mengumpulkan data dari sumber yang telah ditentukan lalu menyusun laporan terstruktur secara berkala.",
+        "role": "Menjaga laporan tetap konsisten dan tepat waktu.",
+        "nextStep": "Diskusikan sumber data dan format laporan yang dibutuhkan."
+      },
+      "operations": {
+        "title": "AI Operations Agent",
+        "description": "Membantu menjalankan pekerjaan operasional berulang.",
+        "problem": "Tugas operasional berulang menyita waktu tim dari pekerjaan bernilai lebih tinggi.",
+        "workflow": "Agent menjalankan langkah-langkah operasional yang telah ditentukan sesuai aturan bisnis Anda.",
+        "role": "Menangani pekerjaan berulang secara konsisten dalam batas yang ditentukan.",
+        "nextStep": "Petakan proses operasional yang paling repetitif saat ini."
+      },
+      "knowledge": {
+        "title": "AI Knowledge Agent",
+        "description": "Memberikan akses percakapan terhadap knowledge perusahaan.",
+        "problem": "Informasi penting tersebar dan sulit ditemukan saat dibutuhkan.",
+        "workflow": "Agent membaca dokumentasi internal Anda dan menjawab pertanyaan tim dalam bentuk percakapan.",
+        "role": "Menjadi antarmuka pencarian yang lebih alami untuk pengetahuan internal.",
+        "nextStep": "Identifikasi dokumen dan SOP yang paling sering dicari tim."
+      },
+      "whatsapp": {
+        "title": "AI WhatsApp Agent",
+        "description": "Menghubungkan AI dengan komunikasi WhatsApp.",
+        "problem": "Pelanggan lebih nyaman berkomunikasi lewat WhatsApp, namun sulit diskalakan secara manual.",
+        "workflow": "Agent menangani interaksi WhatsApp terpilih sesuai alur yang ditentukan, dengan eskalasi ke tim bila diperlukan.",
+        "role": "Memperluas jangkauan tim tanpa menambah beban operasional harian.",
+        "nextStep": "Diskusikan proses WhatsApp mana yang ingin dijajaki lebih dulu."
+      },
+      "custom": {
+        "title": "Agent Sesuai Bisnis Anda",
+        "description": "Custom agent berdasarkan masalah bisnis spesifik.",
+        "problem": "Setiap bisnis punya tantangan berbeda yang belum tentu sesuai kategori di atas.",
+        "workflow": "Kami mulai dari percakapan untuk memahami proses dan tantangan spesifik Anda.",
+        "role": "Eksplorasi bersama sebelum menentukan bentuk solusi yang tepat.",
+        "nextStep": "Ceritakan tantangan bisnis Anda kepada kami."
+      }
+    },
+    "tagline": "AI yang bekerja."
+  },
+  "contact": {
+    "title": "Mari Membangun Sesuatu Yang Berarti.",
+    "supporting": "Punya ide, masalah bisnis, atau proses yang ingin diperbaiki? Mari mulai dengan percakapan.",
+    "cta": "Mulai Proyek",
+    "waMessage": "Halo KRAMA, saya ingin berkonsultasi mengenai kebutuhan digital bisnis saya.",
+    "phoneLabel": "Telepon",
+    "waAction": "Chat via WhatsApp",
+    "mapLabel": "Lokasi",
+    "region": "Kalimantan Timur",
+    "openMaps": "Buka di Google Maps",
+    "mapTitle": "Lokasi KRAMA di Samarinda"
+  },
+  "language": {
+    "id": "ID",
+    "en": "EN"
+  }
+}

@@ -1,0 +1,180 @@
+{
+  "common": {
+    "menu": "Menu",
+    "close": "Close",
+    "rights": "All rights reserved."
+  },
+  "nav": {
+    "home": "Home",
+    "work": "Work",
+    "services": "Services",
+    "ai": "AI",
+    "contact": "Contact",
+    "startProject": "Start a Project"
+  },
+  "hero": {
+    "headline": [
+      "We turn",
+      "ideas into",
+      "digital",
+      "experiences."
+    ],
+    "description": "We create websites, applications and intelligent digital experiences for businesses ready to evolve.",
+    "primaryCta": "Start a Project",
+    "secondaryCta": "Explore"
+  },
+  "work": {
+    "title": "Selected Work",
+    "intro": "A selection of digital products and experiences built by KRAMA and its development team.",
+    "visit": "Visit Website",
+    "projects": {
+      "tribuana-agency": {
+        "category": "Corporate Website · Maritime",
+        "description": "Maritime agency and operational services platform."
+      },
+      "maritim-suite": {
+        "category": "Digital Platform · Maritime",
+        "description": "A digital maritime operations platform designed around documents, port calls, vessel data and operational workflows."
+      },
+      "salindia": {
+        "category": "Digital Product",
+        "description": "An AI-powered presentation generator that turns data and source material into professional decks."
+      }
+    },
+    "prev": "Previous",
+    "next": "Next",
+    "previewPending": "Preview coming soon",
+    "imageAlt": "Screenshot of the {name} website"
+  },
+  "services": {
+    "title": "What Can We Build?",
+    "intro": "Four core capabilities that carry your idea from first thought to a working system.",
+    "viewDetail": "View Detail",
+    "items": {
+      "website": {
+        "title": "Website",
+        "summary": "Premium websites designed around your brand, audience and business goals.",
+        "detail": "From corporate websites and premium landing pages to custom business websites — built with performance, SEO and visual quality as priorities."
+      },
+      "application": {
+        "title": "Application",
+        "summary": "Custom digital applications designed around the way your business actually works.",
+        "detail": "Web applications, internal systems, dashboards and custom digital platforms shaped around your team's workflow, not the other way around."
+      },
+      "ai": {
+        "title": "AI Solutions",
+        "summary": "AI designed to support real business processes, not just a chatbot.",
+        "detail": "AI integration, intelligent assistants, document processing and AI-powered workflows designed around your operational needs."
+      },
+      "agentic": {
+        "title": "Agentic AI",
+        "summary": "AI agents that understand context, take action and run defined workflows.",
+        "detail": "We help you explore where AI agents could play a role in your business — starting with a conversation, not an assumption."
+      }
+    }
+  },
+  "ai": {
+    "headline": "What Could an AI Agent Do for Your Business?",
+    "supporting": "Every business has repetitive work, information gaps and processes that consume valuable time. We explore where intelligent agents could create real value.",
+    "storyLabel": "How an AI Agent Works",
+    "story": [
+      "Business Problem",
+      "Information",
+      "AI Agent",
+      "Tools",
+      "Actions",
+      "Result"
+    ],
+    "viewDetail": "View Detail",
+    "detailLabels": {
+      "problem": "Problem",
+      "workflow": "Possible Workflow",
+      "role": "Potential AI Role",
+      "nextStep": "Next Step"
+    },
+    "cta": "Tell Us About Your Business Problem",
+    "useCases": {
+      "customerService": {
+        "title": "AI Customer Service",
+        "description": "An AI agent that answers customer questions and supports your service team.",
+        "problem": "Repetitive customer questions pile up and slow down the team's response time.",
+        "workflow": "The agent answers common questions directly, then escalates complex cases to a human with full conversation context.",
+        "role": "Acts as a consistent first line of response, available at any time.",
+        "nextStep": "Discuss the conversation flow and the information sources you'd want connected."
+      },
+      "sales": {
+        "title": "AI Sales Agent",
+        "description": "Handles inquiries, qualifies prospects and follows up on leads.",
+        "problem": "Leads come in, but not all of them get followed up in time.",
+        "workflow": "The agent screens and qualifies leads, answers initial questions, then schedules follow-up for the sales team.",
+        "role": "Keeps the conversation moving before the sales team steps in.",
+        "nextStep": "Map out the lead-qualification steps you'd want to automate."
+      },
+      "document": {
+        "title": "AI Document Agent",
+        "description": "Reads documents, extracts information, classifies data and supports workflows.",
+        "problem": "Large volumes of documents are processed manually and take up valuable time.",
+        "workflow": "The agent reads and extracts key data, classifies documents, then prepares a summary for the team to review.",
+        "role": "Speeds up the early stage of document processing before a human decision is made.",
+        "nextStep": "Share an example of the document types processed most often."
+      },
+      "reporting": {
+        "title": "AI Reporting Agent",
+        "description": "Gathers information from connected sources and helps produce reports.",
+        "problem": "Putting together routine reports takes time and is easy to fall behind on.",
+        "workflow": "The agent gathers data from defined sources and compiles it into a structured report on a set schedule.",
+        "role": "Keeps reporting consistent and on time.",
+        "nextStep": "Discuss the data sources and report format you need."
+      },
+      "operations": {
+        "title": "AI Operations Agent",
+        "description": "Helps carry out repetitive operational work.",
+        "problem": "Repetitive operational tasks take time away from higher-value work.",
+        "workflow": "The agent carries out defined operational steps according to your business rules.",
+        "role": "Handles repetitive work consistently, within defined boundaries.",
+        "nextStep": "Map out the most repetitive operational process you have today."
+      },
+      "knowledge": {
+        "title": "AI Knowledge Agent",
+        "description": "Gives your team conversational access to company knowledge.",
+        "problem": "Important information is scattered and hard to find when it's needed.",
+        "workflow": "The agent reads your internal documentation and answers team questions conversationally.",
+        "role": "Becomes a more natural search interface for internal knowledge.",
+        "nextStep": "Identify the documents and SOPs your team searches for most."
+      },
+      "whatsapp": {
+        "title": "AI WhatsApp Agent",
+        "description": "Connects AI to your WhatsApp communication.",
+        "problem": "Customers prefer WhatsApp, but it's hard to scale manually.",
+        "workflow": "The agent handles selected WhatsApp interactions along a defined flow, escalating to the team when needed.",
+        "role": "Extends the team's reach without adding to daily operational load.",
+        "nextStep": "Discuss which WhatsApp process is worth exploring first."
+      },
+      "custom": {
+        "title": "Your Business, Your Agent",
+        "description": "A custom agent built around your specific business problem.",
+        "problem": "Every business has different challenges that may not fit the categories above.",
+        "workflow": "We start with a conversation to understand your specific process and challenge.",
+        "role": "A shared exploration before settling on the right shape of solution.",
+        "nextStep": "Tell us about the business challenge you're facing."
+      }
+    },
+    "tagline": "AI that works."
+  },
+  "contact": {
+    "title": "Let's Build Something Meaningful.",
+    "supporting": "Have an idea, a business problem or a process you want to improve? Start with a conversation.",
+    "cta": "Start a Project",
+    "waMessage": "Hello KRAMA, I would like to discuss a digital project.",
+    "phoneLabel": "Phone",
+    "waAction": "Chat on WhatsApp",
+    "mapLabel": "Location",
+    "region": "East Kalimantan",
+    "openMaps": "Open in Google Maps",
+    "mapTitle": "KRAMA location in Samarinda"
+  },
+  "language": {
+    "id": "ID",
+    "en": "EN"
+  }
+}

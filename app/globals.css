@@ -1,0 +1,378 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------ *
+ * KRAMA design system
+ * Dark, warm, cinematic. Gold is a highlight — never a surface.
+ * ------------------------------------------------------------------ */
+
+@theme {
+  /* Surfaces */
+  --color-ink: #080808;
+  --color-ink-raised: #121110;
+  --color-ink-line: #262320;
+
+  /* Type */
+  --color-ivory: #f3efe7;
+  --color-ivory-dim: #a9a298;
+  --color-ivory-faint: #6f6960;
+
+  /* Accent — muted warm gold, used sparingly */
+  --color-gold: #c9a36a;
+  --color-gold-deep: #8a6a3b;
+
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+
+  /* Slow, elegant easing — no bounce anywhere */
+  --ease-krama: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Height of the fixed navbar. Screens clear it via `.screen-pad`. */
+:root {
+  --nav-h: 4.5rem;
+}
+
+/*
+ * One-screen model: the page itself never scrolls. Each screen manages its
+ * own internal overflow (see `.screen-scroll`) as the secondary,
+ * accessibility-preserving way to reach content that doesn't fit.
+ */
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+body {
+  background-color: var(--color-ink);
+  color: var(--color-ivory);
+  font-family: var(--font-sans);
+  /* Nothing in the layout may cause a horizontal scrollbar. */
+  overflow-x: hidden;
+}
+
+::selection {
+  background-color: var(--color-gold-deep);
+  color: var(--color-ivory);
+}
+
+:focus-visible {
+  outline: 1px solid var(--color-gold);
+  outline-offset: 3px;
+}
+
+/*
+ * Atmospheric depth: a single static grain plate over the whole viewport.
+ * Barely perceptible on its own — it stops the large flat charcoal fields
+ * from banding and gives the page a photographic rather than digital feel.
+ */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  pointer-events: none;
+  opacity: 0.032;
+  background-size: 170px 170px;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='170' height='170'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/></filter><rect width='170' height='170' filter='url(%23g)'/></svg>");
+}
+
+/* Per-screen internal scroll container — the "secondary" scroll behavior. */
+.screen-scroll {
+  height: 100%;
+  overflow-y: auto;
+  overflow-x: clip;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+/*
+ * Horizontal project gallery. The ONLY element on the site allowed to scroll
+ * sideways — `overscroll-behavior-x: contain` keeps that gesture from turning
+ * into a page-level back-swipe, and the hidden scrollbar keeps the rail from
+ * reserving height that would shift the cards.
+ */
+.gallery-rail {
+  scroll-behavior: smooth;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  scroll-padding-inline: 1.25rem;
+}
+
+.gallery-rail::-webkit-scrollbar {
+  display: none;
+}
+
+/*
+ * Google's embed always renders its light theme and cannot be restyled from
+ * outside the iframe, so it is colour-inverted and desaturated here to sit
+ * inside the dark palette instead of punching a white hole in the page.
+ */
+.map-embed {
+  filter: invert(92%) hue-rotate(180deg) saturate(0.3) contrast(0.88) brightness(0.92);
+}
+
+/*
+ * Stretches a control's hit area over its whole card so the card feels
+ * clickable, without nesting one interactive element inside another. Anything
+ * that must stay separately clickable (the "visit site" link) just needs a
+ * higher stacking order.
+ */
+.card-hit::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+@media (min-width: 768px) {
+  .gallery-rail {
+    scroll-padding-inline: 2.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .gallery-rail {
+    scroll-padding-inline: 4rem;
+  }
+}
+
+/*
+ * Every screen's content column clears the fixed navbar. Kept as one rule so
+ * the clearance can never drift between screens — the bug where a heading
+ * slid up behind the translucent navbar came from per-screen padding values.
+ */
+.screen-pad {
+  padding-top: calc(var(--nav-h) + 2rem);
+  /* Small, because the site footer that follows carries its own padding. */
+  padding-bottom: 1rem;
+}
+
+@media (min-width: 768px) {
+  .screen-pad {
+    padding-top: calc(var(--nav-h) + 3rem);
+    padding-bottom: 1.25rem;
+  }
+}
+
+/* ------------------------------------------------------------------ *
+ * Entrance choreography
+ * Page load → logo → headline lines → description → CTA.
+ * Elements carry `data-reveal` and an inline --delay.
+ * ------------------------------------------------------------------ */
+
+@keyframes krama-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 1.1em, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes krama-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+[data-reveal] {
+  opacity: 0;
+  animation: krama-rise 1.15s var(--ease-krama) forwards;
+  animation-delay: var(--delay, 0ms);
+}
+
+[data-reveal="fade"] {
+  animation-name: krama-fade;
+  animation-duration: 1.6s;
+}
+
+/* Each headline line rises from behind its own clipping mask. */
+.headline-line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.06em;
+  margin-bottom: -0.06em;
+}
+
+/* ------------------------------------------------------------------ *
+ * Screen transitions
+ * One "chapter" fades/blurs/slides out while the next fades/slides in.
+ * Duration here must match TRANSITION_MS in ScreenNavProvider.tsx.
+ * ------------------------------------------------------------------ */
+
+.screen-pane {
+  position: absolute;
+  inset: 0;
+  transition:
+    opacity 700ms var(--ease-krama),
+    transform 700ms var(--ease-krama),
+    filter 700ms var(--ease-krama);
+  will-change: opacity, transform, filter;
+}
+
+.screen-pane[data-phase="enter-from"] {
+  opacity: 0;
+  transform: translate3d(2.5%, 0, 0);
+  filter: blur(6px);
+  z-index: 2;
+}
+
+.screen-pane[data-phase="enter-to"] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  filter: blur(0);
+  z-index: 2;
+}
+
+.screen-pane[data-phase="exit"] {
+  opacity: 0;
+  transform: translate3d(-2.5%, 0, 0);
+  filter: blur(6px);
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* ------------------------------------------------------------------ *
+ * Agentic AI story diagram — a quiet chain of nodes, not a network.
+ * ------------------------------------------------------------------ */
+
+@keyframes krama-node-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 0.6em, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes krama-link-grow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.story-node {
+  opacity: 0;
+  animation: krama-node-in 0.8s var(--ease-krama) forwards;
+  animation-delay: var(--delay, 0ms);
+}
+
+.story-link {
+  position: relative;
+  overflow: hidden;
+  transform: scaleX(0);
+  transform-origin: left;
+  animation: krama-link-grow 0.6s var(--ease-krama) forwards;
+  animation-delay: var(--delay, 0ms);
+}
+
+/*
+ * A single dim signal travelling down the chain, staggered link by link, so
+ * the workflow reads as something running rather than a static diagram.
+ * Paint-only (background-position), one cycle every 7s, and switched off
+ * entirely under reduced motion.
+ */
+@keyframes krama-signal {
+  0% {
+    background-position: -60% 0;
+  }
+  22% {
+    background-position: 160% 0;
+  }
+  100% {
+    background-position: 160% 0;
+  }
+}
+
+.story-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--color-gold) 50%,
+    transparent 100%
+  );
+  background-size: 45% 100%;
+  background-repeat: no-repeat;
+  background-position: -60% 0;
+  opacity: 0.7;
+  animation: krama-signal 7s linear infinite;
+  animation-delay: var(--signal-delay, 0ms);
+}
+
+/* ------------------------------------------------------------------ *
+ * Portfolio chapter pagination — fade + a slight horizontal nudge in
+ * the direction of travel. Replays on every page change via a React
+ * `key`, so no JS-driven enter/exit state machine is needed here.
+ * ------------------------------------------------------------------ */
+
+@keyframes krama-chapter-in {
+  from {
+    opacity: 0;
+    transform: translate3d(var(--chapter-shift, 20px), 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.chapter-grid {
+  --chapter-shift: 20px;
+  animation: krama-chapter-in 600ms var(--ease-krama) both;
+}
+
+.chapter-grid[data-dir="prev"] {
+  --chapter-shift: -20px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal],
+  [data-reveal="fade"],
+  .story-node,
+  .story-link,
+  .chapter-grid {
+    opacity: 1;
+    animation: none;
+    transform: none;
+  }
+
+  .screen-pane {
+    transition: opacity 200ms linear !important;
+    transform: none !important;
+    filter: none !important;
+  }
+
+  .screen-pane[data-phase="exit"] {
+    opacity: 0;
+  }
+
+  .gallery-rail {
+    scroll-behavior: auto;
+  }
+
+  .story-link::after {
+    animation: none;
+    opacity: 0;
+  }
+
+  .screen-pane[data-phase="enter-from"],
+  .screen-pane[data-phase="enter-to"] {
+    opacity: 1;
+  }
+}
