@@ -1,0 +1,4 @@
+# Skrip yang dijalankan di VM Linux harus selalu berakhiran LF, apa pun
+# setelan core.autocrlf di mesin Windows. CRLF membuat bash gagal dengan
+# pesan menyesatkan seperti "bad interpreter".
+*.sh text eol=lf
