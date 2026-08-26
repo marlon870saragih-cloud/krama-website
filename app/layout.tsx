@@ -57,17 +57,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           once-per-session rule — the forced replay is gated behind DEV so it
           can never reach a visitor.
         */}
-        {/*
-          The stage is the Hero's largest paint and lives in CSS, which the
-          browser only discovers after the stylesheet. Preloading it is what
-          keeps the opening from starting on an empty frame.
-        */}
-        <link
-          rel="preload"
-          as="image"
-          href="/images/krama-origin-hero.webp"
-          fetchPriority="high"
-        />
         <script
           dangerouslySetInnerHTML={{
             __html: `(function(){var DEV=${process.env.NODE_ENV === "development"};var d=document.documentElement;try{var forced=DEV&&/[?&]origin=1(&|$)/.test(location.search);var p=location.pathname==="/"&&(DEV||forced||!sessionStorage.getItem("krama-origin-seen"))&&!matchMedia("(prefers-reduced-motion: reduce)").matches;if(p)sessionStorage.setItem("krama-origin-seen","1");d.setAttribute("data-origin",p?"play":"skip")}catch(e){d.setAttribute("data-origin","skip")}})()`,

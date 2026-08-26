@@ -15,6 +15,11 @@
     "contact": "Kontak",
     "startProject": "Mulai Proyek"
   },
+  "notFound": {
+    "title": "Halaman tidak ditemukan.",
+    "body": "Alamat yang Anda buka tidak ada, atau mungkin sudah dipindahkan.",
+    "cta": "Kembali ke Beranda"
+  },
   "hero": {
     "headline": [
       "Kami mengubah",

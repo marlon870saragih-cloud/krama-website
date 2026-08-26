@@ -15,6 +15,11 @@
     "contact": "Contact",
     "startProject": "Start a Project"
   },
+  "notFound": {
+    "title": "Page not found.",
+    "body": "The address you opened does not exist, or may have moved.",
+    "cta": "Back to Home"
+  },
   "hero": {
     "headline": [
       "We turn",
