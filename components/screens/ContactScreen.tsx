@@ -1,6 +1,7 @@
 "use client";
 
 import { useT, buildWhatsappLink } from "@/lib/i18n";
+import { trackEvent, type AnalyticsEvent } from "@/lib/analytics";
 import { contact, links, site } from "@/lib/site";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 
@@ -14,11 +15,14 @@ function ContactRow({
   href,
   value,
   external = false,
+  event,
 }: {
   label: string;
   href: string;
   value: string;
   external?: boolean;
+  /** Fired on activation; the row itself never delays the outbound action. */
+  event?: AnalyticsEvent;
 }) {
   return (
     <div className="border-ink-line border-b py-4">
@@ -27,6 +31,7 @@ function ContactRow({
       </span>
       <a
         href={href}
+        onClick={event ? () => trackEvent(event, { source: "contact", page_path: "/contact" }) : undefined}
         target={external ? "_blank" : undefined}
         rel={external ? "noopener noreferrer" : undefined}
         className="text-ivory-dim hover:text-gold group mt-2 inline-flex min-h-11 items-center gap-2 text-[0.98rem] transition-colors duration-400 sm:min-h-0"
@@ -101,6 +106,7 @@ export function ContactScreen() {
               >
                 <a
                   href={waHref}
+                  onClick={() => trackEvent("project_start", { source: "contact", page_path: "/contact" })}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="border-gold-deep/70 text-ivory hover:border-gold hover:bg-gold/8 hover:text-gold inline-flex min-h-13 items-center gap-3 border px-8 font-mono text-[0.75rem] tracking-[0.22em] uppercase transition-colors duration-500 ease-[var(--ease-krama)]"
@@ -129,12 +135,14 @@ export function ContactScreen() {
                 label="WhatsApp"
                 href={waHref}
                 value={t.contact.waAction}
+                event="whatsapp_click"
                 external
               />
               <ContactRow
                 label={t.contact.phoneLabel}
                 href={links.tel}
                 value={contact.phone}
+                event="phone_click"
               />
               <ContactRow
                 label="Website"
@@ -165,6 +173,7 @@ export function ContactScreen() {
 
                 <a
                   href={links.maps}
+                  onClick={() => trackEvent("map_click", { source: "contact", page_path: "/contact" })}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-ivory-dim hover:text-gold group mt-3 inline-flex min-h-11 items-center gap-2 font-mono text-[0.68rem] tracking-[0.16em] uppercase transition-colors duration-400"

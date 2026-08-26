@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { site } from "@/lib/site";
 import { useT, buildWhatsappLink } from "@/lib/i18n";
+import { trackEvent } from "@/lib/analytics";
 import { useScreenNav } from "@/components/experience/ScreenNavProvider";
 import { LanguageSwitcher } from "@/components/ui/LanguageSwitcher";
 import { screenPath, type ScreenId } from "@/lib/screens";
@@ -100,6 +101,7 @@ export function Navbar() {
 
           <a
             href={waHref}
+            onClick={() => trackEvent("project_start", { source: "navbar", page_path: screenPath(current) })}
             target="_blank"
             rel="noopener noreferrer"
             className="border-ink-line text-ivory hover:border-gold hover:text-gold border px-5 py-2.5 font-mono text-[0.72rem] tracking-[0.2em] uppercase transition-colors duration-400"
@@ -147,7 +149,10 @@ export function Navbar() {
               href={waHref}
               target="_blank"
               rel="noopener noreferrer"
-              onClick={() => setMenuOpen(false)}
+              onClick={() => {
+                trackEvent("project_start", { source: "navbar", page_path: screenPath(current) });
+                setMenuOpen(false);
+              }}
               className="border-ink-line text-ivory hover:border-gold hover:text-gold inline-flex min-h-12 items-center border px-5 font-mono text-[0.75rem] tracking-[0.2em] uppercase transition-colors"
             >
               {t.nav.startProject}

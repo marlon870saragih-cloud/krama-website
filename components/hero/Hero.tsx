@@ -1,6 +1,7 @@
 "use client";
 
 import { useT, buildWhatsappLink } from "@/lib/i18n";
+import { trackEvent } from "@/lib/analytics";
 import { useScreenNav } from "@/components/experience/ScreenNavProvider";
 
 /** Delay ladder for the load sequence, in ms. */
@@ -47,6 +48,7 @@ export function Hero() {
           >
             <a
               href={waHref}
+              onClick={() => trackEvent("project_start", { source: "hero", page_path: "/" })}
               target="_blank"
               rel="noopener noreferrer"
               className="group border-gold-deep/70 text-ivory hover:border-gold hover:bg-gold/8 hover:text-gold relative border px-7 py-3.5 font-mono text-[0.7rem] tracking-[0.22em] uppercase transition-[color,border-color,background-color] duration-500 ease-[var(--ease-krama)]"

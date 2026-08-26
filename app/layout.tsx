@@ -5,6 +5,8 @@ import { Navbar } from "@/components/layout/Navbar";
 import { LocaleProvider } from "@/lib/i18n";
 import { ScreenNavProvider } from "@/components/experience/ScreenNavProvider";
 import { OriginOverlay } from "@/components/experience/OriginOverlay";
+import { Analytics } from "@/components/analytics/Analytics";
+import { organizationJsonLd } from "@/lib/structured-data";
 import { site } from "@/lib/site";
 import { pageMetadata } from "@/lib/seo";
 
@@ -77,6 +79,17 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <OriginOverlay />
           </ScreenNavProvider>
         </LocaleProvider>
+
+        {/*
+          Site-wide identity for search engines. Server-rendered so a crawler
+          sees it without running JavaScript, and built from the same contact
+          data the Contact screen displays.
+        */}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd()) }}
+        />
+        <Analytics />
       </body>
     </html>
   );

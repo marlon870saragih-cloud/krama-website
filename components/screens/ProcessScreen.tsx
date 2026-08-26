@@ -1,6 +1,7 @@
 "use client";
 
 import { useT, buildWhatsappLink } from "@/lib/i18n";
+import { trackEvent } from "@/lib/analytics";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 
 /**
@@ -144,6 +145,7 @@ export function ProcessScreen() {
             </p>
             <a
               href={waHref}
+              onClick={() => trackEvent("project_start", { source: "process", page_path: "/process" })}
               target="_blank"
               rel="noopener noreferrer"
               className="border-ink-line text-ivory hover:border-gold hover:text-gold group mt-5 inline-flex min-h-11 items-center gap-2 border px-5 py-2.5 font-mono text-[0.72rem] tracking-[0.2em] uppercase transition-colors duration-400"

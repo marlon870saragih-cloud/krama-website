@@ -1,6 +1,7 @@
 "use client";
 
 import { useLocale } from "@/lib/i18n";
+import { trackEvent } from "@/lib/analytics";
 
 export function LanguageSwitcher({
   className = "",
@@ -20,7 +21,16 @@ export function LanguageSwitcher({
           {i > 0 && <span className="text-ivory-faint" aria-hidden="true">/</span>}
           <button
             type="button"
-            onClick={() => setLocale(code)}
+            onClick={() => {
+              if (code !== locale) {
+                trackEvent("language_change", {
+                  from_language: locale,
+                  to_language: code,
+                  page_path: window.location.pathname,
+                });
+              }
+              setLocale(code);
+            }}
             aria-pressed={locale === code}
             className={
               locale === code

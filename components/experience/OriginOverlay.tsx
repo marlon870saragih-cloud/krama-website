@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { useT } from "@/lib/i18n";
+import { trackEvent } from "@/lib/analytics";
 
 /** Matches the 5s CSS timeline in globals.css: the curtain is gone by here. */
 const ORIGIN_TOTAL_MS = 5000;
@@ -74,6 +75,9 @@ export function OriginOverlay() {
       after(ORIGIN_TOTAL_MS, () => {
         root.dataset.origin = "settling";
         setPresent(false);
+        // Engagement, not a conversion: it separates visitors who watched the
+        // opening from those who skipped it.
+        trackEvent("origin_complete");
         after(ORIGIN_SETTLE_MS, () => {
           root.dataset.origin = "done";
         });
@@ -100,6 +104,7 @@ export function OriginOverlay() {
     // arrive in their proper order, rather than all at once.
     root.style.setProperty("--origin-offset", `${Math.round(performance.now())}ms`);
     root.dataset.origin = "exiting";
+    trackEvent("origin_skip");
 
     after(ORIGIN_EXIT_MS, () => {
       root.dataset.origin = "settling";

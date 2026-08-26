@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useT, buildWhatsappLink } from "@/lib/i18n";
+import { trackEvent } from "@/lib/analytics";
 import { aiUseCaseIds, type AiUseCaseId } from "@/lib/data";
 import { DetailPanel } from "@/components/ui/DetailPanel";
 import { SiteFooter } from "@/components/layout/SiteFooter";
@@ -130,6 +131,7 @@ export function AgenticAiScreen() {
           >
             <a
               href={buildWhatsappLink(t.contact.waMessage)}
+              onClick={() => trackEvent("whatsapp_click", { source: "ai", page_path: "/ai" })}
               target="_blank"
               rel="noopener noreferrer"
               className="border-gold-deep/70 text-ivory hover:border-gold hover:bg-gold/8 hover:text-gold inline-flex min-h-12 items-center border px-7 text-center font-mono text-[0.72rem] tracking-[0.2em] uppercase transition-colors duration-500 ease-[var(--ease-krama)]"
@@ -172,6 +174,7 @@ export function AgenticAiScreen() {
 
               <a
                 href={waHref}
+                onClick={() => trackEvent("whatsapp_click", { source: "ai_detail", page_path: "/ai" })}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="border-gold-deep/70 text-ivory hover:border-gold hover:bg-gold/8 hover:text-gold mt-1 inline-flex min-h-12 w-fit items-center border px-6 font-mono text-[0.72rem] tracking-[0.2em] uppercase transition-colors duration-500"

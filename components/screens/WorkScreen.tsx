@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useT, useDynamicT } from "@/lib/i18n";
+import { trackEvent } from "@/lib/analytics";
 import { projects, type Project } from "@/lib/data";
 import { DetailPanel } from "@/components/ui/DetailPanel";
 import { SiteFooter } from "@/components/layout/SiteFooter";
@@ -201,6 +202,7 @@ export function WorkScreen() {
                       </p>
                       <a
                         href={project.url}
+                        onClick={() => trackEvent("portfolio_click", { project: project.id, page_path: "/work" })}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="text-ivory-dim hover:text-gold relative z-10 mt-auto inline-flex w-fit items-center gap-2 pt-5 font-mono text-[0.7rem] tracking-[0.14em] uppercase transition-colors duration-500"
@@ -290,6 +292,7 @@ export function WorkScreen() {
               </div>
               <a
                 href={openProject.url}
+                onClick={() => trackEvent("portfolio_click", { project: openProject.id, page_path: "/work" })}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="border-gold-deep/70 text-ivory hover:border-gold hover:bg-gold/8 hover:text-gold mt-1 inline-flex min-h-12 w-fit items-center gap-2 border px-6 font-mono text-[0.72rem] tracking-[0.2em] uppercase transition-colors duration-500 ease-[var(--ease-krama)]"

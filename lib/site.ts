@@ -49,8 +49,13 @@ export const links = {
   maps: `https://www.google.com/maps/search/?api=1&query=${mapsQuery}`,
 } as const;
 
-export const media = {
-  /** Prototype asset (Hailuo). Replace this file to swap in the final video. */
-  heroVideo: "/video/krama-hero.mp4",
-  heroPoster: "/assets/krama-hero-poster.jpg",
-} as const;
+/*
+ * The hero video and its poster were retired in Phase 2C, when the Hero moved
+ * to the wayang stage image so THE ORIGIN could end on exactly the frame the
+ * Hero begins with. Both files are still in `public/` in case that decision is
+ * revisited; the config entries are gone because nothing imported them, and a
+ * pointer nothing follows is worse than no pointer.
+ *
+ *   public/video/krama-hero.mp4        2.6 MB
+ *   public/assets/krama-hero-poster.jpg  68 KB
+ */
