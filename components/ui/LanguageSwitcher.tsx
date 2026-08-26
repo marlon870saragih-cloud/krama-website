@@ -32,11 +32,13 @@ export function LanguageSwitcher({
               setLocale(code);
             }}
             aria-pressed={locale === code}
-            className={
+            // `min-h-6 min-w-6` gives the 24px WCAG 2.2 tap area without
+            // touching the type: measured 18x17 before.
+            className={`inline-flex min-h-6 min-w-6 items-center justify-center ${
               locale === code
                 ? "text-gold"
                 : "text-ivory-dim hover:text-ivory transition-colors"
-            }
+            }`}
           >
             {dict.language[code]}
           </button>

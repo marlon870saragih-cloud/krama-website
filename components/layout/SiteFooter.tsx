@@ -41,13 +41,19 @@ export function SiteFooter() {
 
         <div className="flex flex-col gap-4 md:items-end">
           <nav aria-label={site.name}>
+            {/*
+              `min-h-6` on each link, not a larger font: the tap area reaches
+              the 24px WCAG 2.2 minimum while the type stays exactly as
+              designed. Measured at 14px tall before, which also put the rows
+              inside the 24px spacing exception once they wrapped on a phone.
+            */}
             <ul className="flex list-none flex-wrap gap-x-6 gap-y-2">
               {FOOTER_SCREENS.map((id) => (
                 <li key={id}>
                   <a
                     href={screenPath(id)}
                     onClick={goTo(id)}
-                    className="text-ivory-dim hover:text-gold font-mono text-[0.68rem] tracking-[0.18em] uppercase transition-colors duration-400"
+                    className="text-ivory-dim hover:text-gold inline-flex min-h-6 items-center font-mono text-[0.68rem] tracking-[0.18em] uppercase transition-colors duration-400"
                   >
                     {t.nav[id]}
                   </a>
