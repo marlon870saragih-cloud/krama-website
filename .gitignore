@@ -55,3 +55,12 @@ next-env.d.ts
 # Internal strategy documents — deliberately not published.
 /PRD-KRAMA-Website.md
 /PRD-KRAMA-Website-v2.md
+
+# Lembar spesifikasi Phase 2 yang dikirim sebagai gambar — bahan kerja,
+# bukan aset situs. Gunungan yang dipakai situs ada di public/images/.
+/about krama
+/gunungan krama
+/gunungan source.jpg
+/krama-origin-hero.webp
+/krama-oriin-storyboard
+/krama-origin-storyboard.png

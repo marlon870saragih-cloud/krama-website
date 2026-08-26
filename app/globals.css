@@ -157,6 +157,26 @@ body::after {
   }
 }
 
+/*
+ * Opt-in extra clearance, used with `.screen-pad`. About's headline is the
+ * tallest on the site and wraps to two lines at every width, so the shared
+ * value leaves it sitting too close under the translucent navbar.
+ *
+ * It lives here rather than as a utility on the component because these rules
+ * are emitted after Tailwind's utilities: at equal specificity `.screen-pad`
+ * wins, and a `pt-*` class on the element is silently ignored. Keeping every
+ * navbar clearance value in this one place is also what stops them drifting.
+ */
+.screen-pad-tall {
+  padding-top: calc(var(--nav-h) + 3.5rem);
+}
+
+@media (min-width: 768px) {
+  .screen-pad-tall {
+    padding-top: calc(var(--nav-h) + 5rem);
+  }
+}
+
 /* ------------------------------------------------------------------ *
  * Entrance choreography
  * Page load → logo → headline lines → description → CTA.
@@ -280,6 +300,63 @@ body::after {
 }
 
 /*
+ * Vertical twin of `.story-link`, for the Process journey on phones where the
+ * chain runs down the page instead of across it. Used together with
+ * `.story-link`, so it inherits that class's reduced-motion reset.
+ */
+@keyframes krama-link-grow-y {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+.story-link-y {
+  transform: scaleY(0);
+  transform-origin: top;
+  animation-name: krama-link-grow-y;
+}
+
+/*
+ * The rail past the final step, which fades out instead of stopping dead. It
+ * carries no travelling signal — a signal sweeping into empty space would
+ * point at nothing.
+ */
+.story-link-tail::after {
+  display: none;
+}
+
+/*
+ * The number lighting up as the progression reaches it. Only a `from` is
+ * declared, so the animation resolves toward whatever the element's own
+ * colours are: the badge is authored in its lit state, and this walks it back
+ * to dim for the length of the reveal. That ordering is what makes reduced
+ * motion correct for free — with the animation off, the step is simply
+ * already lit.
+ */
+@keyframes krama-node-lit {
+  from {
+    border-color: var(--color-ink-line);
+    color: var(--color-ivory-faint);
+  }
+}
+
+.story-node.story-node-lit {
+  animation:
+    krama-node-in 0.8s var(--ease-krama) forwards,
+    krama-node-lit 0.9s var(--ease-krama) forwards;
+  animation-delay: var(--delay, 0ms);
+}
+
+/* The travelling signal sweeps left-to-right; on a 1px-wide vertical rail it
+ * would only ever read as a flicker, so it is switched off there. */
+.story-link-y::after {
+  display: none;
+}
+
+/*
  * A single dim signal travelling down the chain, staggered link by link, so
  * the workflow reads as something running rather than a static diagram.
  * Paint-only (background-position), one cycle every 7s, and switched off
@@ -341,15 +418,387 @@ body::after {
   --chapter-shift: -20px;
 }
 
+/* ------------------------------------------------------------------ *
+ * THE ORIGIN — first-entry opening, and the Hero backdrop it becomes.
+ *
+ * One image, one rule. Origin and Hero paint the master through the same
+ * class with the same sizing, so the last frame of the opening and the first
+ * frame of the Hero are the same pixels — there is no moment to notice.
+ * ------------------------------------------------------------------ */
+
+.krama-stage {
+  /*
+   * Image and both readability scrims in one element, as three background
+   * layers. They used to be three stacked divs, which meant the Origin had to
+   * reproduce the stack and hope the two composites matched. One element can
+   * simply be reused.
+   */
+  background-image:
+    linear-gradient(
+      to right,
+      var(--color-ink) 0%,
+      color-mix(in srgb, var(--color-ink) 84%, transparent) 30%,
+      color-mix(in srgb, var(--color-ink) 30%, transparent) 56%,
+      transparent 74%
+    ),
+    linear-gradient(
+      to bottom,
+      color-mix(in srgb, var(--color-ink) 72%, transparent) 0%,
+      transparent 22%,
+      transparent 70%,
+      color-mix(in srgb, var(--color-ink) 78%, transparent) 100%
+    ),
+    url("/images/krama-origin-hero.webp");
+  background-size:
+    100% 100%,
+    100% 100%,
+    cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/*
+ * What breaks the opening is aspect, not width. The plate is 16:9; on any
+ * squarer viewport `cover` eats the sides, and the sides are where the
+ * gunungan live — measured at 32% of the width surviving on a 375x667 phone
+ * and 75% on a 1024x768 tablet, which crops the gates off the very thing
+ * they are meant to be.
+ *
+ * Below 3:2 the stage is contained instead: both gunungan, both wayang,
+ * letterboxed onto the ink. Only the photograph changes; the scrims still
+ * cover the whole box.
+ */
+@media (max-aspect-ratio: 3 / 2) {
+  .krama-stage {
+    background-size:
+      100% 100%,
+      100% 100%,
+      contain;
+  }
+}
+
+.origin-overlay {
+  display: none;
+}
+
+html[data-origin="play"] .origin-overlay,
+html[data-origin="exiting"] .origin-overlay {
+  display: block;
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+}
+
+.origin-layer {
+  position: absolute;
+  inset: 0;
+}
+
+/* The theatrical darkness. Everything else is already there beneath it. */
+.origin-dark {
+  background-color: var(--color-ink);
+}
+
+/*
+ * The two gunungan, as masked copies of the very same background. Because a
+ * copy sits exactly over its own source pixels once it returns to
+ * translateX(0), the gates can simply fade out at the end and nothing shifts:
+ * the seam problem is solved by construction rather than by touch-up.
+ *
+ * Measured from the master's carving density: the left gunungan occupies
+ * 0-23% of the frame and the right one 77-100%, with the wayang between them.
+ * The mask holds solid to 23% and dissolves by 28%, so the inner edge is a
+ * shadow rather than a cut — roughly 72px of feather at 1440.
+ */
+/*
+ * A gate is a wrapper that moves, holding two things that ride with it:
+ *
+ *   face    the masked copy of the stage — the gunungan itself
+ *   apron   plain ink just outside it
+ *
+ * The apron cannot be a pseudo-element of the masked face: a mask repeats by
+ * default, so anything drawn outside the element's own box lands in a tiled
+ * copy of the gradient and disappears. Moving the movement up to a wrapper
+ * lets the apron stay unmasked.
+ *
+ * Without the apron the gate's outer boundary is simply where the element
+ * stops, which reads as a ruled vertical line the moment it is pulled inward
+ * — and worse, the stage's own gunungan stays lit in the strip left behind,
+ * so the frame shows three gunungan instead of two.
+ *
+ * At rest the apron sits entirely outside the viewport and the face lies
+ * exactly over its own source pixels, so the final frame costs nothing.
+ */
+.origin-gate__face {
+  position: absolute;
+  inset: 0;
+}
+
+.origin-gate__apron {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 100vw;
+  background-color: var(--color-ink);
+}
+
+.origin-gate--l .origin-gate__apron {
+  right: 100%;
+}
+
+.origin-gate--r .origin-gate__apron {
+  left: 100%;
+}
+
+/*
+ * Measured from the master's carving density: the left gunungan occupies
+ * 0-23% of the frame and the right one 77-100%, with the wayang between them.
+ * The mask holds solid between 6% and 23%, dissolving at both ends: the inner
+ * edge fades toward the wayang, and the outer edge fades into the ink apron
+ * beside it. Feathering only the inner edge left the outer one a ruled line
+ * the moment the gate was pulled inward — the image simply began, at full
+ * strength, against black.
+ *
+ * At rest the outer feather sits over pixels identical to its own, so letting
+ * it go part-transparent there changes nothing.
+ */
+.origin-gate--l .origin-gate__face {
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 6%, #000 23%, transparent 28%);
+  mask-image: linear-gradient(to right, transparent 0%, #000 6%, #000 23%, transparent 28%);
+}
+
+.origin-gate--r .origin-gate__face {
+  -webkit-mask-image: linear-gradient(to left, transparent 0%, #000 6%, #000 23%, transparent 28%);
+  mask-image: linear-gradient(to left, transparent 0%, #000 6%, #000 23%, transparent 28%);
+}
+
+/* Narrow screens need a proportionally wider feather to stay soft. */
+@media (max-width: 640px) {
+  .origin-gate--l .origin-gate__face {
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 7%, #000 21%, transparent 29%);
+    mask-image: linear-gradient(to right, transparent 0%, #000 7%, #000 21%, transparent 29%);
+  }
+
+  .origin-gate--r .origin-gate__face {
+    -webkit-mask-image: linear-gradient(to left, transparent 0%, #000 7%, #000 21%, transparent 29%);
+    mask-image: linear-gradient(to left, transparent 0%, #000 7%, #000 21%, transparent 29%);
+  }
+}
+
+/*
+ * 5.0s, as chosen. Percentages map to the storyboard:
+ * 12% = 0.60s   30% = 1.50s   46% = 2.30s   76% = 3.80s   88% = 4.40s
+ */
+@keyframes krama-origin-dark {
+  0% {
+    opacity: 1;
+  }
+  12% {
+    opacity: 0.96;
+  }
+  30% {
+    opacity: 0.88;
+  }
+  46% {
+    opacity: 0.66;
+  }
+  76% {
+    opacity: 0.26;
+  }
+  88% {
+    opacity: 0.09;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes krama-origin-gate-l {
+  0% {
+    opacity: 0.2;
+    transform: translate3d(26%, 0, 0) scale(1.02);
+  }
+  12% {
+    opacity: 0.34;
+    transform: translate3d(26%, 0, 0) scale(1.02);
+  }
+  30% {
+    opacity: 1;
+    transform: translate3d(26%, 0, 0) scale(1.01);
+  }
+  46% {
+    opacity: 1;
+    transform: translate3d(26%, 0, 0) scale(1);
+    /* The parting gets its own curve: --ease-krama front-loads so hard that
+       the gates finished travelling in the first fifth of the segment and
+       then sat still. This eases in and settles instead. */
+    animation-timing-function: cubic-bezier(0.5, 0, 0.2, 1);
+  }
+  76% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  88% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes krama-origin-gate-r {
+  0% {
+    opacity: 0.2;
+    transform: translate3d(-26%, 0, 0) scale(1.02);
+  }
+  12% {
+    opacity: 0.34;
+    transform: translate3d(-26%, 0, 0) scale(1.02);
+  }
+  30% {
+    opacity: 1;
+    transform: translate3d(-26%, 0, 0) scale(1.01);
+  }
+  46% {
+    opacity: 1;
+    transform: translate3d(-26%, 0, 0) scale(1);
+    animation-timing-function: cubic-bezier(0.5, 0, 0.2, 1);
+  }
+  76% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  88% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes krama-origin-out {
+  to {
+    opacity: 0;
+  }
+}
+
+html[data-origin="play"] .origin-dark {
+  animation: krama-origin-dark 5000ms var(--ease-krama) both;
+}
+
+html[data-origin="play"] .origin-gate--l {
+  animation: krama-origin-gate-l 5000ms var(--ease-krama) both;
+}
+
+html[data-origin="play"] .origin-gate--r {
+  animation: krama-origin-gate-r 5000ms var(--ease-krama) both;
+}
+
+html[data-origin="exiting"] .origin-overlay {
+  animation: krama-origin-out 320ms var(--ease-krama) forwards;
+}
+
+/*
+ * The Skip control fades with everything else. Left at full opacity it was
+ * the one thing still painting when the overlay unmounted, and it vanished
+ * in a single frame — a small pop, but a pop.
+ */
+@keyframes krama-origin-skip {
+  0% {
+    opacity: 1;
+  }
+  84% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+html[data-origin="play"] .origin-skip {
+  animation: krama-origin-skip 5000ms linear both;
+}
+
+/*
+ * Home holds its breath behind the curtain, then arrives with it.
+ *
+ * These stay in force through `settling` — a state that outlives the overlay
+ * on purpose. Keyed to `play` alone, the offset vanished the instant the
+ * curtain finished, `animation-delay` snapped back to a value that had long
+ * since elapsed, and every line of the Hero jumped to its end state at once.
+ * That was the seam people could see: not in the image, in the text.
+ *
+ * The offset is a variable so Skip can rewrite it to "now" and let the Hero
+ * reveal properly instead of appearing all at once.
+ */
+html[data-origin="play"] main [data-reveal],
+html[data-origin="exiting"] main [data-reveal],
+html[data-origin="settling"] main [data-reveal] {
+  animation-delay: calc(var(--delay, 0ms) + var(--origin-offset, 4000ms));
+}
+
+html[data-origin="play"] header,
+html[data-origin="exiting"] header,
+html[data-origin="settling"] header {
+  animation: krama-fade 900ms var(--ease-krama) calc(var(--origin-offset, 4000ms) + 400ms) both;
+}
+
+/* Attribute-driven, so the lock cannot outlive the state that set it. */
+html[data-origin="play"] .screen-scroll,
+html[data-origin="exiting"] .screen-scroll {
+  overflow: hidden;
+}
+
+.origin-skip {
+  position: absolute;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 1;
+  min-height: 2.75rem;
+  padding-inline: 0.5rem;
+  color: var(--color-ivory-faint);
+  transition: color 400ms var(--ease-krama);
+}
+
+.origin-skip:hover {
+  color: var(--color-ivory);
+}
+
+@media (min-width: 768px) {
+  .origin-skip {
+    right: 2.5rem;
+    bottom: 2rem;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   [data-reveal],
   [data-reveal="fade"],
   .story-node,
+  /* Listed with both classes so it outweighs the two-class rule that pairs
+     the reveal with the lighting animation — a single `.story-node` here
+     would lose to it on specificity and the animation would still run. */
+  .story-node.story-node-lit,
   .story-link,
   .chapter-grid {
     opacity: 1;
     animation: none;
     transform: none;
+  }
+
+  /*
+   * The pre-paint script already answers "no" for these visitors, so this is
+   * the floor beneath that: even if the script never ran, the curtain does not
+   * open on someone who asked for stillness. Declared after the rules that
+   * reveal it, at equal specificity, so it wins on order alone.
+   */
+  html[data-origin="play"] .origin-overlay,
+  html[data-origin="exiting"] .origin-overlay {
+    display: none;
   }
 
   .screen-pane {

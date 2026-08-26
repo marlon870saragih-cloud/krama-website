@@ -2,7 +2,6 @@
 
 import { useT, buildWhatsappLink } from "@/lib/i18n";
 import { useScreenNav } from "@/components/experience/ScreenNavProvider";
-import { HeroVideo } from "./HeroVideo";
 
 /** Delay ladder for the load sequence, in ms. */
 const LINE_DELAY = 420;
@@ -17,8 +16,6 @@ export function Hero() {
 
   return (
     <section className="relative isolate flex min-h-0 flex-1 flex-col overflow-hidden pt-18">
-      <HeroVideo />
-
       <div className="relative mx-auto flex w-full max-w-[1680px] flex-1 flex-col px-6 md:px-10 lg:px-16">
         <div className="flex flex-1 flex-col justify-center pt-8 pb-[30svh] md:pb-[40svh] lg:max-w-[54%] lg:pt-0 lg:pb-24">
           <h1 className="text-ivory text-[clamp(2.6rem,10vw,3.4rem)] leading-[0.96] font-medium tracking-[-0.035em] md:text-[clamp(3rem,6vw,6.5rem)]">

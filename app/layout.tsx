@@ -4,6 +4,7 @@ import "./globals.css";
 import { Navbar } from "@/components/layout/Navbar";
 import { LocaleProvider } from "@/lib/i18n";
 import { ScreenNavProvider } from "@/components/experience/ScreenNavProvider";
+import { OriginOverlay } from "@/components/experience/OriginOverlay";
 import { site } from "@/lib/site";
 import { pageMetadata } from "@/lib/seo";
 
@@ -39,9 +40,39 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="id"
+      // The pre-paint script below stamps an attribute React did not render.
+      suppressHydrationWarning
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="bg-ink text-ivory flex h-full flex-col">
+        {/*
+          Runs before the first paint, so THE ORIGIN is decided while the page
+          is still parsing and Hero never flashes behind it. Everything it
+          touches is wrapped in try/catch: if storage is unavailable the answer
+          is simply "do not play", which is also what happens when this script
+          never runs at all.
+
+          In development the opening replays on every load so it can be
+          reviewed, and `?origin=1` forces it too. Production keeps the
+          once-per-session rule — the forced replay is gated behind DEV so it
+          can never reach a visitor.
+        */}
+        {/*
+          The stage is the Hero's largest paint and lives in CSS, which the
+          browser only discovers after the stylesheet. Preloading it is what
+          keeps the opening from starting on an empty frame.
+        */}
+        <link
+          rel="preload"
+          as="image"
+          href="/images/krama-origin-hero.webp"
+          fetchPriority="high"
+        />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){var DEV=${process.env.NODE_ENV === "development"};var d=document.documentElement;try{var forced=DEV&&/[?&]origin=1(&|$)/.test(location.search);var p=location.pathname==="/"&&(DEV||forced||!sessionStorage.getItem("krama-origin-seen"))&&!matchMedia("(prefers-reduced-motion: reduce)").matches;if(p)sessionStorage.setItem("krama-origin-seen","1");d.setAttribute("data-origin",p?"play":"skip")}catch(e){d.setAttribute("data-origin","skip")}})()`,
+          }}
+        />
         <a
           href="#main"
           className="focus:bg-ink-raised focus:text-ivory sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-100 focus:rounded-none focus:px-4 focus:py-2"
@@ -54,6 +85,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <main id="main" className="flex-1">
               {children}
             </main>
+            <OriginOverlay />
           </ScreenNavProvider>
         </LocaleProvider>
       </body>

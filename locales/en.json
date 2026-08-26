@@ -2,13 +2,16 @@
   "common": {
     "menu": "Menu",
     "close": "Close",
-    "rights": "All rights reserved."
+    "rights": "All rights reserved.",
+    "skip": "Skip"
   },
   "nav": {
     "home": "Home",
     "work": "Work",
     "services": "Services",
     "ai": "AI",
+    "about": "About",
+    "process": "Process",
     "contact": "Contact",
     "startProject": "Start a Project"
   },
@@ -160,6 +163,51 @@
       }
     },
     "tagline": "AI that works."
+  },
+  "about": {
+    "title": "Technology, in a more human way.",
+    "intro": "KRAMA is an Indonesian digital technology studio building websites, business applications and AI-based systems.",
+    "belief": "We believe the best technology is not the most complex, but the kind that understands the people, the process and the purpose behind it.",
+    "nameLabel": "Why KRAMA",
+    "nameBody": "In Javanese culture, krama carries the idea of speaking with respect for the context and for the person being addressed. We bring the same principle to technology: understand before building.",
+    "philosophyLabel": "Philosophy",
+    "philosophyBody": "Semar is a reminder that worth does not always come from what looks grandest. The same is true of technology — it does not have to look complicated to make a meaningful difference.",
+    "capabilitiesLabel": "What we do",
+    "capabilities": [
+      "Websites",
+      "Business Applications",
+      "AI Systems",
+      "Automation"
+    ],
+    "ctaProcess": "See How We Work"
+  },
+  "process": {
+    "title": "How We Work.",
+    "intro": "From understanding the problem to a product running in your users' hands — five steps we walk with you.",
+    "steps": [
+      {
+        "label": "Discover",
+        "body": "We start by understanding your business, problem, users and objectives."
+      },
+      {
+        "label": "Design",
+        "body": "We translate the requirements into a clear structure, experience and solution."
+      },
+      {
+        "label": "Build",
+        "body": "The design becomes a fast, reliable digital product ready for real use."
+      },
+      {
+        "label": "Launch",
+        "body": "We test and refine the product before bringing it into production."
+      },
+      {
+        "label": "Evolve",
+        "body": "After launch, the product can continue evolving with your business needs."
+      }
+    ],
+    "ctaEyebrow": "Have a project?",
+    "ctaLine": "Let's start a conversation."
   },
   "contact": {
     "title": "Let's Build Something Meaningful.",

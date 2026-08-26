@@ -2,13 +2,16 @@
   "common": {
     "menu": "Menu",
     "close": "Tutup",
-    "rights": "Seluruh hak cipta dilindungi."
+    "rights": "Seluruh hak cipta dilindungi.",
+    "skip": "Lewati"
   },
   "nav": {
     "home": "Beranda",
     "work": "Karya",
     "services": "Layanan",
     "ai": "AI",
+    "about": "Tentang",
+    "process": "Proses",
     "contact": "Kontak",
     "startProject": "Mulai Proyek"
   },
@@ -160,6 +163,51 @@
       }
     },
     "tagline": "AI yang bekerja."
+  },
+  "about": {
+    "title": "Teknologi dengan cara yang lebih manusiawi.",
+    "intro": "KRAMA adalah studio teknologi digital Indonesia yang membangun website, aplikasi bisnis, dan sistem berbasis AI.",
+    "belief": "Kami percaya teknologi terbaik bukan yang paling rumit, tetapi yang memahami manusia, proses, dan tujuan di baliknya.",
+    "nameLabel": "Mengapa KRAMA",
+    "nameBody": "Dalam budaya Jawa, krama membawa gagasan tentang cara berkomunikasi dengan penghormatan terhadap konteks dan manusia yang diajak bicara. Prinsip yang sama kami bawa ke teknologi: memahami sebelum membangun.",
+    "philosophyLabel": "Filosofi",
+    "philosophyBody": "Semar mengingatkan bahwa nilai tidak selalu datang dari sesuatu yang terlihat paling megah. Begitu pula teknologi — ia tidak harus terlihat rumit untuk menghasilkan dampak yang berarti.",
+    "capabilitiesLabel": "Yang kami kerjakan",
+    "capabilities": [
+      "Website",
+      "Aplikasi Bisnis",
+      "Sistem AI",
+      "Otomasi"
+    ],
+    "ctaProcess": "Lihat Cara Kami Bekerja"
+  },
+  "process": {
+    "title": "Cara Kami Bekerja.",
+    "intro": "Dari memahami masalah sampai produk berjalan di tangan pengguna — lima langkah yang kami lalui bersama Anda.",
+    "steps": [
+      {
+        "label": "Memahami",
+        "body": "Kami mulai dengan memahami bisnis, masalah, pengguna, dan tujuan Anda."
+      },
+      {
+        "label": "Merancang",
+        "body": "Kami menerjemahkan kebutuhan menjadi struktur, pengalaman, dan solusi yang jelas."
+      },
+      {
+        "label": "Membangun",
+        "body": "Desain diwujudkan menjadi produk digital yang cepat, stabil dan siap digunakan."
+      },
+      {
+        "label": "Meluncurkan",
+        "body": "Kami menguji dan menyempurnakan produk sebelum membawanya ke production."
+      },
+      {
+        "label": "Berkembang",
+        "body": "Setelah diluncurkan, produk dapat terus berkembang mengikuti kebutuhan bisnis Anda."
+      }
+    ],
+    "ctaEyebrow": "Punya proyek?",
+    "ctaLine": "Mari mulai percakapan."
   },
   "contact": {
     "title": "Mari Membangun Sesuatu Yang Berarti.",

@@ -5,7 +5,7 @@ import { useT } from "@/lib/i18n";
 import { useScreenNav } from "@/components/experience/ScreenNavProvider";
 import { screenPath, type ScreenId } from "@/lib/screens";
 
-const FOOTER_SCREENS: ScreenId[] = ["work", "services", "ai", "contact"];
+const FOOTER_SCREENS: ScreenId[] = ["work", "services", "ai", "about", "process", "contact"];
 
 /**
  * Deliberately slim. It sits at the end of each screen's flex column, so on a

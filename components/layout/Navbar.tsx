@@ -7,7 +7,7 @@ import { useScreenNav } from "@/components/experience/ScreenNavProvider";
 import { LanguageSwitcher } from "@/components/ui/LanguageSwitcher";
 import { screenPath, type ScreenId } from "@/lib/screens";
 
-const NAV_SCREENS: ScreenId[] = ["work", "services", "ai", "contact"];
+const NAV_SCREENS: ScreenId[] = ["work", "services", "ai", "about", "contact"];
 
 export function Navbar() {
   const { current, navigate } = useScreenNav();
