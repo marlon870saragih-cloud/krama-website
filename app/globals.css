@@ -428,6 +428,14 @@ body::after {
 
 .krama-stage {
   /*
+   * The stage art itself, as a variable so the phone can be handed a smaller
+   * derivative without this rule — or the Origin's copy of it — being
+   * restated. Both gates and the Hero backdrop read the same custom
+   * property, so they cannot drift apart at any width.
+   */
+  --stage-src: url("/images/krama-origin-hero.webp");
+
+  /*
    * Image and both readability scrims in one element, as three background
    * layers. They used to be three stacked divs, which meant the Origin had to
    * reproduce the stack and hope the two composites matched. One element can
@@ -448,13 +456,33 @@ body::after {
       transparent 70%,
       color-mix(in srgb, var(--color-ink) 78%, transparent) 100%
     ),
-    url("/images/krama-origin-hero.webp");
+    var(--stage-src);
   background-size:
     100% 100%,
     100% 100%,
     cover;
   background-position: center;
   background-repeat: no-repeat;
+}
+
+/*
+ * Phones get a 1288px-wide cut of the same master.
+ *
+ * Below this breakpoint the image is sized to `contain`, so it spans exactly
+ * the viewport width and no more: 430 CSS px at 3x — the widest phone worth
+ * planning for — asks for 1290 device pixels, and the desktop file carries
+ * 1672. The surplus was never visible on a phone, but it was still 115 KB to
+ * fetch and 41% more pixels to decode before the opening could paint, on the
+ * device least able to afford either.
+ *
+ * Same master, same encoder, same crop — only the scale differs, so the
+ * gunungan keeps its carving and the Origin's last frame still lands on the
+ * Hero's first.
+ */
+@media (max-width: 480px) {
+  .krama-stage {
+    --stage-src: url("/images/krama-origin-hero-sm.webp");
+  }
 }
 
 /*
