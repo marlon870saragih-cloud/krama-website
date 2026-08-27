@@ -56,10 +56,16 @@ export function Hero() {
               {t.hero.primaryCta}
             </a>
 
+            {/*
+              `py-2 -my-2` grows the tap target from 17px tall to a little
+              over 33 without moving a pixel: the padding the finger gets is
+              cancelled by the margin the layout sees, so the row height and
+              the baseline against the primary CTA are unchanged.
+            */}
             <button
               type="button"
               onClick={() => navigate("work")}
-              className="text-ivory-dim hover:text-ivory group inline-flex items-center gap-3 font-mono text-[0.7rem] tracking-[0.22em] uppercase transition-colors duration-500"
+              className="text-ivory-dim hover:text-ivory group -my-2 inline-flex items-center gap-3 py-2 font-mono text-[0.7rem] tracking-[0.22em] uppercase transition-colors duration-500"
             >
               {t.hero.secondaryCta}
               <span

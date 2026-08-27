@@ -1,7 +1,7 @@
 # KRAMA — kramain.com
 
-Official website for KRAMA, an Indonesian creative technology studio.
-Next.js (App Router) · TypeScript · Tailwind CSS v4 · CSS-only animation.
+Official website for KRAMA, an Indonesian digital technology studio.
+Next.js 16 (App Router) · TypeScript · Tailwind CSS v4 · CSS-only animation.
 
 ```bash
 npm install
@@ -9,41 +9,49 @@ npm run dev     # http://localhost:3000
 npm run build
 ```
 
+Deploying is a separate story — see [deploy/README.md](deploy/README.md).
+
 ## Phase status
 
-**Phase 1 (done)** — navigation, hero, video integration, CTAs, responsive
-behaviour, video fallback, SEO foundation, design system.
-Everything else is scaffolding only; no other section is implemented yet.
+Phases 1–3 shipped the site: hero, THE ORIGIN opening, the seven screens,
+ID/EN, GA4, structured data and the mobile pass. Phase 4 was the go-live
+hardening pass — security headers, icons, metadata and production QA.
 
-## Where things live
+## How the site is put together
+
+Every route renders the same `<ScreenStage />`. Which screen is visible comes
+from the URL, not from which `page.tsx` did the rendering — so a route file's
+real job is to carry its own metadata. Screens cross-fade rather than reload.
 
 | Path | Purpose |
 | --- | --- |
-| `lib/site.ts` | Brand, contact, navigation, hero copy, services. **Single source of truth** — never duplicate this data in a component. |
-| `app/globals.css` | Design tokens (`@theme`) and the entrance/scroll animations. |
-| `components/layout/Navbar.tsx` | Transparent nav that darkens and blurs on scroll. |
-| `components/hero/Hero.tsx` | Hero composition and load choreography. |
-| `components/hero/HeroVideo.tsx` | Video layer, masks, scrims, poster/reduced-motion fallback. |
-| `public/video/krama-hero.mp4` | **Prototype asset** (Hailuo). Replace this file to swap in the production video. |
-| `public/assets/krama-hero-poster.jpg` | Poster + fallback still, extracted from the video. |
+| `lib/site.ts` | Brand, domain and contact details. **Single source of truth** — never duplicate this in a component. |
+| `lib/screens.ts` | The screen registry: ids, URLs, and the order the footer and sitemap follow. |
+| `lib/data.ts` | Structured, language-independent data — the real projects on Work, the service and AI-use-case ids. |
+| `locales/id.json`, `locales/en.json` | All visible copy, keyed by the ids above. Both files must stay in step. |
+| `lib/seo.ts` | `pageMetadata()` — one title/description pair in, canonical + Open Graph + Twitter out. |
+| `lib/analytics.ts` | The only file that talks to GA4, and the closed list of events. No-ops without a measurement ID. |
+| `app/globals.css` | Design tokens (`@theme`), the screen transitions and THE ORIGIN. |
+| `components/experience/` | The stage: screen navigation, panes, and the opening. |
+| `components/screens/` | One component per screen. |
+| `public/brand/` | The logo lockups and every icon size. `app/manifest.ts` and `app/layout.tsx` both point here. |
+| `public/images/` | The stage art. `krama-origin-hero-sm.webp` is the phone cut, gated at 480px in CSS **and** in the preload on `/`. |
 
-## Replacing the hero video
+## Adding a screen
 
-Drop the new file in as `public/video/krama-hero.mp4` and regenerate the poster:
+Add the id to `SCREEN_IDS` and `screenPathMap` in `lib/screens.ts`, write the
+component under `components/screens/`, register it in `ScreenView`, and create
+`app/<path>/page.tsx` exporting `pageMetadata()` and rendering `<ScreenStage />`.
+The footer, the sitemap and the transitions pick it up with no further edits.
 
-```bash
-ffmpeg -y -ss 2.6 -i public/video/krama-hero.mp4 -frames:v 1 -q:v 4 -vf scale=1600:-2 public/assets/krama-hero-poster.jpg
-```
+Copy goes in **both** `locales/id.json` and `locales/en.json` — a key present
+in one and missing from the other is a runtime hole, not a type error.
 
-If the new footage frames its subject differently, adjust `object-position` in
-`components/hero/HeroVideo.tsx` — the current `99%` keeps the wayang and the
-Hailuo watermark fully inside the crop at every breakpoint.
+## House rules
 
-## Adding sections (Phase 2+)
-
-Add the component under `components/sections/`, give its root the `id` already
-declared in `sections` in `lib/site.ts`, and render it in `app/page.tsx`. The
-navbar picks it up with no further edits.
-
-Order: Hero → About / Philosophy → Services → Process → Selected Work →
-Why KRAMA → Agentic AI → Final CTA → Footer.
+- No invented content. No portfolio, testimonial, client logo, statistic,
+  price or certification that KRAMA cannot stand behind. `lib/data.ts` lists
+  shipped work only.
+- `public/` holds what the site ships. Working files — source art, exports,
+  reference images — stay at the repo root and are gitignored.
+- Animation is CSS. No Framer Motion, no GSAP.

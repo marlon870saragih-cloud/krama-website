@@ -64,3 +64,11 @@ next-env.d.ts
 /krama-origin-hero.webp
 /krama-oriin-storyboard
 /krama-origin-storyboard.png
+/ikon krama
+
+# Salinan kerja ikon/logo dan screenshot tinjauan. Versi yang dipakai situs
+# ada di public/brand/ — yang di root ini bahan dan bukti, bukan aset situs.
+/krama-icon.png
+/krama-logo.png
+/krama-desktop.png
+/krama-mobile.png

@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useState } from "react";
 import { site } from "@/lib/site";
 import { useT, buildWhatsappLink } from "@/lib/i18n";
@@ -74,9 +75,17 @@ export function Navbar() {
           href={screenPath("home")}
           onClick={goTo("home")}
           aria-label={`${site.name} — ${t.nav.home}`}
-          className="text-ivory hover:text-gold text-[0.95rem] font-medium tracking-[0.42em] transition-colors duration-500"
+          className="group inline-flex shrink-0 items-center"
         >
-          {site.name}
+          <Image
+            src="/brand/krama-logo.webp"
+            alt="KRAMA — Studio Teknologi Digital & Solusi AI"
+            width={640}
+            height={170}
+            priority
+            sizes="(max-width: 639px) 136px, 156px"
+            className="h-auto w-[136px] transition-opacity duration-500 group-hover:opacity-85 sm:w-[156px]"
+          />
         </a>
 
         <div className="hidden items-center gap-9 lg:flex">

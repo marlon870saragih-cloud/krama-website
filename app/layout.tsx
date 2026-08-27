@@ -31,6 +31,27 @@ export const metadata: Metadata = {
     description: site.description,
     path: "/",
   }),
+  /*
+   * The PNG sizes are listed explicitly rather than left to Next's
+   * `app/icon.png` convention, because the same files have to be named again
+   * in `app/manifest.ts` — one folder, `public/brand/`, keeps the two lists
+   * pointing at the same artwork.
+   *
+   * No `shortcut` entry: `app/favicon.ico` already emits the .ico link, and
+   * declaring /brand/favicon.ico (a byte-identical copy) only added a second
+   * tag for browsers to choose between.
+   */
+  icons: {
+    icon: [
+      { url: "/brand/favicon-32.png", sizes: "32x32", type: "image/png" },
+      { url: "/brand/krama-icon-192.png", sizes: "192x192", type: "image/png" },
+      { url: "/brand/krama-icon-512.png", sizes: "512x512", type: "image/png" },
+    ],
+    apple: [
+      { url: "/brand/apple-touch-icon.png", sizes: "180x180", type: "image/png" },
+    ],
+  },
+  manifest: "/manifest.webmanifest",
 };
 
 export const viewport: Viewport = {
