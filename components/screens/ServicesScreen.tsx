@@ -1,10 +1,28 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import { useT } from "@/lib/i18n";
 import { serviceIds, type ServiceId } from "@/lib/data";
 import { DetailPanel } from "@/components/ui/DetailPanel";
 import { SiteFooter } from "@/components/layout/SiteFooter";
+import { landingPath, type LandingId } from "@/lib/landing";
+
+/**
+ * Which Samarinda landing page reads further on a given service. Both AI
+ * services point at the same page on purpose: one search intent deserves one
+ * page, and a second URL aimed at the same query would only split the signal
+ * between two pages that each half-rank.
+ *
+ * Added in Phase 5A. The panel's layout is untouched — this is one link at
+ * the end of copy the panel already showed.
+ */
+const SERVICE_LANDING: Partial<Record<ServiceId, LandingId>> = {
+  website: "website",
+  application: "application",
+  ai: "ai",
+  agentic: "ai",
+};
 
 export function ServicesScreen() {
   const t = useT();
@@ -92,6 +110,20 @@ export function ServicesScreen() {
               <p className="text-ivory-dim mt-4 text-[0.95rem] leading-relaxed md:text-base">
                 {active.detail}
               </p>
+              {openId && SERVICE_LANDING[openId] && (
+                <Link
+                  href={landingPath(SERVICE_LANDING[openId])}
+                  className="text-ivory-dim hover:text-gold group mt-6 inline-flex min-h-11 items-center gap-2 font-mono text-[0.7rem] tracking-[0.18em] uppercase transition-colors duration-400"
+                >
+                  {t.landing[SERVICE_LANDING[openId]].crumb}
+                  <span
+                    aria-hidden="true"
+                    className="transition-transform duration-400 group-hover:translate-x-0.5"
+                  >
+                    →
+                  </span>
+                </Link>
+              )}
             </>
           )}
         </DetailPanel>

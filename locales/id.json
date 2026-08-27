@@ -229,5 +229,456 @@
   "language": {
     "id": "ID",
     "en": "EN"
+  },
+  "landing": {
+    "common": {
+      "home": "Beranda",
+      "services": "Layanan",
+      "portfolioTitle": "Yang Sudah Kami Bangun",
+      "portfolioAll": "Lihat semua karya",
+      "visitSite": "Kunjungi website",
+      "faqTitle": "Pertanyaan yang Sering Diajukan",
+      "alsoTitle": "Layanan Lain dari KRAMA",
+      "contactPage": "Halaman kontak",
+      "inDevelopment": "Sedang dikembangkan"
+    },
+    "website": {
+      "eyebrow": "Layanan · Samarinda",
+      "h1": "Jasa Pembuatan Website di Samarinda",
+      "lead": "KRAMA membangun website untuk perusahaan dan bisnis di Samarinda — bukan sekadar tampilan yang rapi, tapi halaman yang menjelaskan layanan Anda dengan jelas, nyaman dibuka dari ponsel, dan siap dipakai sebagai bagian dari cara Anda mendapatkan pekerjaan baru.",
+      "crumb": "Jasa Pembuatan Website Samarinda",
+      "ctaPrimary": "Konsultasikan Website Anda",
+      "ctaSecondary": "Lihat Portfolio",
+      "problem": {
+        "title": "Website Bukan Sekadar Tampilan",
+        "intro": "Sebagian bisnis sudah punya website, sebagian lagi bertahan dengan media sosial saja. Keduanya bisa kehilangan calon pelanggan di titik yang sama: saat orang sudah mencari, tapi tidak menemukan alasan untuk menghubungi.",
+        "items": [
+          {
+            "title": "Hanya bergantung pada media sosial",
+            "body": "Unggahan tenggelam dalam hitungan hari, dan calon klien yang serius tidak punya satu tempat untuk membaca layanan Anda secara utuh."
+          },
+          {
+            "title": "Informasi bisnis sulit ditemukan",
+            "body": "Nomor yang bisa dihubungi, alamat, dan cakupan layanan tersebar di beberapa tempat — atau tidak ada sama sekali."
+          },
+          {
+            "title": "Tampilan sudah ketinggalan",
+            "body": "Website yang terlihat dibuat bertahun-tahun lalu membuat orang ragu, terutama ketika mereka sedang membandingkan beberapa penyedia sekaligus."
+          },
+          {
+            "title": "Halaman lambat dibuka",
+            "body": "Setiap detik tambahan saat memuat adalah kesempatan bagi pengunjung untuk kembali ke hasil pencarian dan membuka nama lain."
+          },
+          {
+            "title": "Sulit dipakai di ponsel",
+            "body": "Sebagian besar pengunjung datang dari layar kecil. Teks yang harus dicubit dulu supaya terbaca akan ditinggalkan."
+          },
+          {
+            "title": "Tidak jelas harus berbuat apa",
+            "body": "Pengunjung sudah tertarik, tapi tidak menemukan tombol, nomor, atau kalimat yang jelas untuk melanjutkan."
+          },
+          {
+            "title": "Ada, tapi tidak bekerja",
+            "body": "Website-nya hidup dan terpelihara, namun tidak pernah menghasilkan satu pun percakapan bisnis."
+          }
+        ]
+      },
+      "offer": {
+        "title": "Website yang Bisa Kami Bangun",
+        "intro": "Lima bentuk yang paling sering dibutuhkan. Mana yang tepat biasanya baru jelas setelah kita membicarakan apa yang ingin dicapai.",
+        "items": [
+          {
+            "title": "Company Profile",
+            "body": "Untuk perusahaan yang butuh kehadiran digital yang profesional: profil, layanan, legalitas, dan cara menghubungi dalam satu tempat yang rapi."
+          },
+          {
+            "title": "Landing Page",
+            "body": "Satu halaman fokus untuk kampanye, produk, atau penawaran tertentu — disusun mengarahkan pengunjung ke satu tindakan, bukan ke sepuluh pilihan."
+          },
+          {
+            "title": "Corporate Website",
+            "body": "Untuk perusahaan dengan informasi yang lebih berlapis: beberapa lini layanan, beberapa divisi, dan kebutuhan kredibilitas yang tinggi."
+          },
+          {
+            "title": "Website Bisnis",
+            "body": "Untuk UMKM dan bisnis yang sedang tumbuh — cukup lengkap untuk dipercaya, cukup ringkas untuk dikelola sendiri."
+          },
+          {
+            "title": "Aplikasi Web Kustom",
+            "body": "Ketika kebutuhannya melewati batas website biasa: perhitungan, akun pengguna, atau alur kerja yang harus berjalan di dalam halaman itu sendiri."
+          }
+        ]
+      },
+      "process": {
+        "title": "Dari Ide Sampai Website Live",
+        "intro": "Lima langkah. Yang pertama bukan desain, dan itu disengaja — website yang bekerja dimulai dari memahami bisnisnya.",
+        "steps": [
+          {
+            "label": "Discovery",
+            "body": "Kami mulai dari bisnisnya: siapa yang Anda layani, apa yang membuat orang memilih Anda, dan apa yang sebenarnya ingin dicapai website ini."
+          },
+          {
+            "label": "Requirement",
+            "body": "Menyusun struktur halaman, konten yang dibutuhkan, dan fitur yang benar-benar akan dipakai — sebelum satu baris kode ditulis."
+          },
+          {
+            "label": "Design",
+            "body": "Merancang tampilan yang mengikuti karakter bisnis Anda, bukan template yang sudah dipakai ratusan situs lain."
+          },
+          {
+            "label": "Development",
+            "body": "Membangun website-nya: rapi di semua ukuran layar, ringan dibuka, dan tersusun agar bisa dibaca mesin pencari."
+          },
+          {
+            "label": "Launch & Handover",
+            "body": "Pemasangan domain, pengujian akhir, lalu serah terima — termasuk penjelasan cara mengelolanya setelah kami selesai."
+          }
+        ]
+      },
+      "why": {
+        "title": "Kenapa Membangun Website dengan KRAMA?",
+        "items": [
+          {
+            "title": "Desain dan rekayasa dipikirkan bersamaan",
+            "body": "Tampilan dan cara membangunnya diputuskan di meja yang sama, jadi hasil akhirnya tidak berkompromi di salah satu sisi."
+          },
+          {
+            "title": "Dibangun sesuai kebutuhan, bukan template",
+            "body": "Struktur halaman mengikuti cara bisnis Anda menjelaskan diri sendiri, bukan sebaliknya."
+          },
+          {
+            "title": "Layar kecil diuji lebih dulu",
+            "body": "Bukan sekadar diberi label responsif. Ukuran ponsel yang paling sempit ikut diperiksa satu per satu sebelum rilis."
+          },
+          {
+            "title": "Fondasi teknis yang siap untuk mesin pencari",
+            "body": "Metadata, struktur heading, sitemap, dan kecepatan dipikirkan sejak awal — bukan ditambal setelah website terlanjur live."
+          },
+          {
+            "title": "Bisa terhubung dengan sistem lain",
+            "body": "Kalau memang dibutuhkan, website bisa dihubungkan ke alat yang sudah Anda pakai lewat API."
+          },
+          {
+            "title": "Bisa dilanjutkan menjadi aplikasi atau sistem AI",
+            "body": "Ketika kebutuhannya tumbuh, tim yang sama bisa melanjutkannya tanpa Anda harus mulai dari nol dengan pihak lain."
+          }
+        ]
+      },
+      "local": {
+        "title": "Partner Teknologi untuk Bisnis di Samarinda",
+        "body1": "KRAMA berkantor di Samarinda, Kalimantan Timur. Untuk klien di kota yang sama, pembahasan kebutuhan bisa dilakukan langsung tanpa perlu menjadwalkan panggilan berlapis. Pekerjaan kami sejauh ini mencakup perusahaan yang beroperasi di sektor maritim Kalimantan Timur.",
+        "body2": "Meski begitu, cara kerja kami tidak mengharuskan pertemuan tatap muka. Sebagian proyek berjalan sepenuhnya lewat percakapan jarak jauh, dan itu berlaku baik untuk klien di dalam maupun di luar Samarinda."
+      },
+      "faq": {
+        "items": [
+          {
+            "q": "Berapa biaya pembuatan website?",
+            "a": "Biayanya mengikuti ruang lingkup: berapa halaman yang dibutuhkan, seberapa banyak konten yang harus disiapkan, apakah ada integrasi ke sistem lain, dan seberapa jauh desainnya dibuat khusus. Karena itu kami tidak memasang daftar harga — angkanya baru berarti setelah kebutuhannya jelas. Ceritakan dulu rencananya, dan kami susun perkiraannya."
+          },
+          {
+            "q": "Berapa lama pengerjaannya?",
+            "a": "Tergantung ruang lingkup dan kompleksitasnya, juga seberapa cepat konten dan masukan dari pihak Anda tersedia. Kami lebih memilih memberi jadwal setelah tahap Requirement selesai daripada menyebut angka di awal yang belum tentu bisa ditepati."
+          },
+          {
+            "q": "Apakah website-nya nyaman dibuka di ponsel?",
+            "a": "Ya. Setiap halaman dibangun untuk menyesuaikan lebar layar, dan kami mengujinya pada rentang ukuran ponsel yang umum dipakai — bukan hanya pada satu ukuran acuan."
+          },
+          {
+            "q": "Apakah website-nya bisa muncul di Google?",
+            "a": "Kami menyiapkan fondasi teknisnya: struktur halaman yang bisa dibaca mesin pencari, metadata yang benar, sitemap, dan halaman yang tidak diblokir dari pengindeksan. Itu membuat website Anda layak dipertimbangkan. Posisi di hasil pencarian ditentukan Google berdasarkan banyak faktor lain, termasuk persaingan dan isi halaman, jadi kami tidak menjanjikan peringkat tertentu."
+          },
+          {
+            "q": "Apakah KRAMA hanya melayani Samarinda?",
+            "a": "Tidak. Samarinda adalah tempat kami berkantor dan pasar utama kami, tapi pengerjaan tidak mengharuskan berada di kota yang sama. Sebagian proyek berjalan sepenuhnya jarak jauh."
+          },
+          {
+            "q": "Bisakah website ini nanti dikembangkan jadi aplikasi atau sistem AI?",
+            "a": "Bisa dibicarakan sejak awal. Kalau Anda sudah memperkirakan arahnya ke sana, kami bisa memilih struktur yang tidak menutup jalan itu. KRAMA juga mengerjakan aplikasi bisnis dan solusi berbasis AI, jadi kelanjutannya tidak harus berpindah tangan."
+          }
+        ]
+      },
+      "final": {
+        "eyebrow": "Langkah berikutnya",
+        "title": "Siap Membangun Website untuk Bisnis Anda?",
+        "body": "Ceritakan bisnis Anda dan apa yang ingin dicapai. Dari sana kami bantu tentukan bentuk website yang paling masuk akal — termasuk kalau ternyata yang Anda butuhkan bukan website.",
+        "cta": "Konsultasi dengan KRAMA",
+        "ctaSecondary": "Lihat Pekerjaan Kami"
+      }
+    },
+    "application": {
+      "eyebrow": "Layanan · Samarinda",
+      "h1": "Jasa Pembuatan Aplikasi di Samarinda",
+      "lead": "KRAMA membangun sistem bisnis yang dirancang mengikuti cara kerja perusahaan Anda yang sebenarnya — bukan aplikasi siap pakai yang memaksa tim menyesuaikan diri dengan alur milik orang lain.",
+      "crumb": "Jasa Pembuatan Aplikasi Samarinda",
+      "ctaPrimary": "Diskusikan Kebutuhan Sistem",
+      "ctaSecondary": "Lihat Studi Kasus",
+      "positioning": {
+        "title": "Bukan Sekadar Membuat Aplikasi",
+        "intro": "Yang kami kerjakan biasanya dimulai dari satu pertanyaan: pekerjaan mana yang selama ini memakan waktu paling banyak tanpa menambah nilai? Jawabannya menentukan bentuk sistemnya.",
+        "items": [
+          {
+            "title": "Aplikasi internal",
+            "body": "Dipakai tim Anda sendiri untuk menjalankan pekerjaan harian yang selama ini berpindah-pindah antara spreadsheet, pesan, dan berkas."
+          },
+          {
+            "title": "Dashboard operasional",
+            "body": "Satu layar yang menjawab pertanyaan manajemen tanpa harus menunggu seseorang merekap dulu."
+          },
+          {
+            "title": "Sistem alur kerja",
+            "body": "Pekerjaan yang berpindah tangan antar orang atau divisi, dengan status yang terlihat di setiap tahap."
+          },
+          {
+            "title": "Pengelolaan dokumen",
+            "body": "Dokumen yang punya siklus hidup — dibuat, diperiksa, disetujui, diarsipkan — beserta jejak siapa melakukan apa."
+          },
+          {
+            "title": "Portal pelanggan",
+            "body": "Tempat klien Anda melihat status pekerjaan atau mengirim data sendiri, tanpa perlu ditanya bolak-balik."
+          },
+          {
+            "title": "Integrasi antar sistem",
+            "body": "Menghubungkan alat yang sudah Anda pakai agar datanya tidak perlu dimasukkan dua kali."
+          }
+        ]
+      },
+      "problem": {
+        "title": "Ketika Spreadsheet dan Proses Manual Mulai Membatasi",
+        "intro": "Spreadsheet adalah alat yang bagus, sampai titik tertentu. Tanda bahwa titik itu sudah lewat biasanya terlihat dari hal-hal berikut.",
+        "items": [
+          {
+            "title": "Data yang sama diketik berulang",
+            "body": "Satu informasi dimasukkan ke beberapa tempat, dan cepat atau lambat ketiganya tidak lagi sama."
+          },
+          {
+            "title": "Informasi tersebar",
+            "body": "Sebagian di spreadsheet, sebagian di grup pesan, sebagian lagi hanya diingat satu orang."
+          },
+          {
+            "title": "Laporan disusun manual",
+            "body": "Setiap akhir periode ada seseorang yang menghabiskan waktu menyalin dan merapikan, bukan menganalisis."
+          },
+          {
+            "title": "Sulit memantau pekerjaan berjalan",
+            "body": "Pertanyaan sesederhana \"sudah sampai mana?\" butuh beberapa kali tanya sebelum terjawab."
+          },
+          {
+            "title": "Pekerjaan administratif berulang",
+            "body": "Tugas yang sama dikerjakan dengan cara yang sama setiap hari, tanpa pernah bisa didelegasikan ke sistem."
+          },
+          {
+            "title": "Alur kerja terputus",
+            "body": "Serah terima antar tahap bergantung pada seseorang mengingat untuk memberi tahu orang berikutnya."
+          },
+          {
+            "title": "Manajemen kehilangan gambaran",
+            "body": "Keputusan diambil berdasarkan rekap terakhir yang tersedia, bukan berdasarkan kondisi hari ini."
+          }
+        ]
+      },
+      "proof": {
+        "title": "Contoh Nyata: Maritim Suite",
+        "body1": "Maritim Suite adalah platform digital yang kami bangun untuk operasional maritim — dirancang mengelola dokumen, port call, data kapal, dan alur kerja operasional dalam satu tempat.",
+        "body2": "Proyek seperti ini menunjukkan bentuk pekerjaan yang kami maksud: sistem yang disusun mengikuti proses yang benar-benar berjalan di lapangan, bukan modul generik yang dipasang lalu dipaksa cocok. Detail operasional dan data di dalamnya milik klien, jadi yang bisa kami tampilkan di sini terbatas pada gambaran umumnya.",
+        "cta": "Lihat di halaman Karya"
+      },
+      "process": {
+        "title": "Cara Kami Membangun Sistem",
+        "intro": "Enam tahap, dan menulis kode baru dimulai di tahap keempat. Urutan ini yang membedakan sistem kustom dari pemasangan template.",
+        "steps": [
+          {
+            "label": "Understand",
+            "body": "Duduk bersama orang yang menjalankan pekerjaannya setiap hari, bukan hanya dengan yang meminta sistemnya dibuat."
+          },
+          {
+            "label": "Map",
+            "body": "Menggambar alur kerja yang sebenarnya — termasuk pengecualian dan jalan pintas yang selama ini dipakai tapi tidak pernah tertulis."
+          },
+          {
+            "label": "Design",
+            "body": "Merancang struktur data dan tampilan layarnya, lalu memeriksanya kembali bersama Anda sebelum dibangun."
+          },
+          {
+            "label": "Build",
+            "body": "Membangun bertahap, dimulai dari bagian yang paling menyakitkan kalau dibiarkan manual."
+          },
+          {
+            "label": "Test",
+            "body": "Diuji dengan data dan skenario nyata dari pekerjaan Anda, bukan hanya dengan contoh yang rapi."
+          },
+          {
+            "label": "Deploy",
+            "body": "Dipasang, dipakai, lalu ditinjau kembali — karena kebutuhan yang sesungguhnya sering baru terlihat setelah sistem berjalan."
+          }
+        ]
+      },
+      "faq": {
+        "items": [
+          {
+            "q": "Apa bedanya aplikasi kustom dengan software siap pakai?",
+            "a": "Software siap pakai lebih cepat dipasang dan biasanya lebih murah di awal, tapi alur kerjanya sudah ditentukan oleh pembuatnya. Aplikasi kustom dibangun mengikuti proses Anda, termasuk bagian yang tidak umum. Kalau proses Anda sebenarnya standar, software siap pakai sering jadi pilihan yang lebih masuk akal — dan kami akan mengatakannya kalau itu kesimpulannya."
+          },
+          {
+            "q": "Apakah aplikasinya berbasis web?",
+            "a": "Umumnya ya. Aplikasi berbasis web bisa dibuka dari komputer maupun ponsel tanpa pemasangan, dan pembaruan cukup dilakukan di satu tempat. Kalau kebutuhannya menuntut hal lain, itu bagian dari yang kita bahas di awal."
+          },
+          {
+            "q": "Bisakah sistemnya terhubung dengan aplikasi lain?",
+            "a": "Bisa, sepanjang aplikasi tersebut menyediakan API atau cara pertukaran data yang bisa diakses. Yang perlu diperiksa lebih dulu adalah apa yang benar-benar diizinkan oleh sistem di sisi sana — itu kami cek sebelum menjanjikan integrasinya."
+          },
+          {
+            "q": "Bagaimana biayanya ditentukan?",
+            "a": "Dari ruang lingkupnya: berapa banyak alur kerja yang dicakup, seberapa rumit aturan bisnisnya, berapa peran pengguna yang berbeda, dan integrasi apa saja yang dibutuhkan. Pemetaan di tahap Map biasanya yang membuat angkanya bisa dihitung dengan jujur."
+          },
+          {
+            "q": "Apakah bisa dikembangkan bertahap?",
+            "a": "Justru itu yang kami sarankan. Mulai dari satu alur kerja yang paling membebani, pakai, lalu perluas berdasarkan apa yang ternyata dibutuhkan. Membangun semuanya sekaligus berarti menebak terlalu banyak hal di awal."
+          },
+          {
+            "q": "Apakah KRAMA bisa membuat dashboard operasional?",
+            "a": "Bisa, dan itu salah satu bentuk yang paling sering diminta. Yang menentukan kualitasnya bukan grafiknya, melainkan apakah data yang masuk ke dalamnya sudah rapi — jadi biasanya kami membereskan alur datanya lebih dulu."
+          }
+        ]
+      },
+      "final": {
+        "eyebrow": "Langkah berikutnya",
+        "title": "Punya Proses yang Mulai Terasa Terlalu Manual?",
+        "body": "Ceritakan pekerjaan mana yang paling memakan waktu. Kadang jawabannya memang sebuah sistem, kadang cukup memperbaiki alurnya — dan lebih baik kita tahu yang mana sebelum membangun apa pun.",
+        "cta": "Diskusi dengan KRAMA",
+        "ctaSecondary": "Lihat Pekerjaan Kami"
+      }
+    },
+    "ai": {
+      "eyebrow": "Layanan · Samarinda",
+      "h1": "Solusi AI untuk Bisnis di Samarinda",
+      "lead": "KRAMA membantu bisnis memakai AI untuk pekerjaan yang nyata — membaca dokumen, mencari informasi di arsip perusahaan, menyiapkan draf, menjalankan langkah-langkah yang selama ini dikerjakan manual. Bukan sekadar menempelkan chatbot di sudut layar.",
+      "crumb": "Solusi AI Samarinda",
+      "ctaPrimary": "Konsultasikan Use Case AI",
+      "ctaSecondary": "Lihat Pekerjaan Kami",
+      "positioning": {
+        "title": "AI yang Mengerjakan Sesuatu",
+        "intro": "Pertanyaannya bukan \"AI apa yang mau dipakai\", tapi \"pekerjaan mana yang layak dibantu\". Beberapa bentuk yang paling sering masuk akal:",
+        "items": [
+          {
+            "title": "Membaca dan merapikan dokumen",
+            "body": "Mengambil informasi dari dokumen yang formatnya tidak seragam, lalu menyusunnya jadi data yang bisa dipakai."
+          },
+          {
+            "title": "Mencari jawaban di arsip perusahaan",
+            "body": "Karyawan bertanya dengan bahasa biasa, sistem mencarikan jawabannya dari dokumen internal yang sudah disetujui."
+          },
+          {
+            "title": "Membantu menjawab pertanyaan pelanggan",
+            "body": "Pertanyaan berulang dijawab lebih dulu, pertanyaan yang tidak biasa diteruskan ke orang."
+          },
+          {
+            "title": "Menyusun draf dokumen",
+            "body": "Laporan, ringkasan, atau surat yang strukturnya berulang disiapkan drafnya untuk diperiksa manusia."
+          },
+          {
+            "title": "Menjalankan alur bertahap",
+            "body": "Beberapa langkah pekerjaan dirangkai jadi satu proses yang berjalan dengan pengawasan."
+          },
+          {
+            "title": "AI di dalam sistem yang sudah ada",
+            "body": "Kemampuan AI ditambahkan ke aplikasi yang sudah Anda pakai, bukan sebagai aplikasi terpisah lagi."
+          }
+        ]
+      },
+      "agentic": {
+        "title": "Apa Itu Agentic AI?",
+        "intro": "Istilahnya terdengar teknis, tapi bedanya sederhana kalau dilihat dari apa yang terjadi setelah Anda mengetik.",
+        "chatbotLabel": "Chatbot biasa",
+        "chatbotFlow": "Pertanyaan → Jawaban",
+        "chatbotBody": "Anda bertanya, ia menjawab dari apa yang sudah diketahuinya. Selesai di situ. Berguna untuk menjelaskan, tidak untuk mengerjakan.",
+        "agentLabel": "Sistem agentic",
+        "agentFlow": "Tujuan → Menimbang → Memakai alat → Menjalankan langkah → Hasil",
+        "agentBody": "Anda memberi tujuan. Ia memecahnya jadi langkah, mengambil data yang dibutuhkan dari sistem yang diizinkan, mengerjakan tahapannya, lalu mengembalikan hasilnya.",
+        "note": "Yang penting: \"menjalankan langkah\" bukan berarti bebas melakukan apa saja. Hak akses, aturan bisnis, dan titik di mana manusia harus menyetujui lebih dulu adalah bagian dari rancangan sistemnya — dan itu ditentukan bersama Anda, bukan diserahkan pada modelnya."
+      },
+      "consult": {
+        "title": "Mulai dari Masalah Bisnis, Bukan dari AI",
+        "intro": "Proyek AI yang gagal biasanya dimulai dari teknologinya. Kami mulai dari pekerjaannya, dan berhenti kalau ternyata AI bukan jawabannya.",
+        "steps": [
+          {
+            "label": "Temukan pekerjaan berulang",
+            "body": "Cari tugas yang sering, terpola, dan memakan waktu — di situ AI punya peluang paling besar."
+          },
+          {
+            "label": "Petakan sumber data",
+            "body": "Informasi yang dibutuhkan ada di mana, dalam bentuk apa, dan siapa yang berwenang atasnya."
+          },
+          {
+            "label": "Identifikasi sistem dan alat",
+            "body": "Aplikasi apa saja yang harus disentuh, dan apa yang benar-benar mereka izinkan."
+          },
+          {
+            "label": "Tentukan hak akses",
+            "body": "Apa yang boleh dibaca, apa yang boleh diubah, dan apa yang tidak boleh disentuh sama sekali."
+          },
+          {
+            "label": "Tetapkan titik persetujuan manusia",
+            "body": "Keputusan mana yang tetap harus lewat orang sebelum dijalankan."
+          },
+          {
+            "label": "Bangun prototipe",
+            "body": "Versi kecil yang bisa dicoba dengan pekerjaan nyata, bukan presentasi."
+          },
+          {
+            "label": "Evaluasi",
+            "body": "Diperiksa dengan kasus yang sulit, bukan hanya yang mudah. Kalau hasilnya belum layak, itu ketahuan di sini."
+          },
+          {
+            "label": "Terapkan",
+            "body": "Dipakai secara bertahap, dengan pengawasan, dan ditinjau ulang setelah berjalan."
+          }
+        ]
+      },
+      "proof": {
+        "title": "Contoh Nyata: Salindia",
+        "body1": "Salindia adalah generator presentasi berbasis AI yang kami bangun — membantu mengubah data dan materi menjadi presentasi profesional.",
+        "body2": "Produk ini kami sebut di sini karena bentuknya persis seperti yang dimaksud di atas: AI yang mengerjakan satu pekerjaan yang jelas dan berulang, dengan hasil yang tetap diperiksa manusia sebelum dipakai.",
+        "cta": "Kunjungi Salindia"
+      },
+      "faq": {
+        "items": [
+          {
+            "q": "Apa bedanya chatbot dengan AI agent?",
+            "a": "Chatbot menjawab pertanyaan. AI agent menerima tujuan, memecahnya menjadi langkah, memakai alat atau data yang diizinkan, lalu mengerjakan langkah-langkah itu. Chatbot menjelaskan; agent mengerjakan."
+          },
+          {
+            "q": "Apakah AI bisa memakai data perusahaan kami?",
+            "a": "Bisa, dan justru di situ nilainya. Yang perlu ditentukan lebih dulu adalah data mana yang boleh diakses, oleh siapa, dan lewat jalur apa. Batasan itu dirancang di awal, bukan ditambahkan setelah sistemnya jalan."
+          },
+          {
+            "q": "Apakah bisa terhubung dengan aplikasi yang sudah kami pakai?",
+            "a": "Sepanjang aplikasi tersebut menyediakan API atau cara akses yang sah, bisa. Kelayakannya kami periksa dulu sebelum dijanjikan — beberapa sistem membatasi akses dengan cara yang baru terlihat setelah dicoba."
+          },
+          {
+            "q": "Apakah semua proses sebaiknya diotomatisasi?",
+            "a": "Tidak. Proses yang jarang terjadi, yang aturannya sering berubah, atau yang salahnya berbiaya tinggi sering lebih baik tetap dikerjakan manusia. Sebagian nilai dari tahap konsultasi justru menyingkirkan kandidat yang tidak layak."
+          },
+          {
+            "q": "Bagaimana KRAMA menentukan use case yang tepat?",
+            "a": "Dengan menimbang empat hal: seberapa sering pekerjaan itu terjadi, seberapa jelas aturannya, seberapa tersedia datanya, dan seberapa besar akibatnya kalau hasilnya keliru. Kandidat terbaik biasanya yang sering, terpola, datanya ada, dan kesalahannya masih bisa dikoreksi."
+          },
+          {
+            "q": "Apakah data perusahaan kami aman?",
+            "a": "Keamanannya ditentukan oleh rancangannya, bukan oleh label. Yang menentukan adalah di mana sistemnya dijalankan, penyedia model mana yang dipakai dan apa ketentuan penyimpanan datanya, bagaimana hak akses diatur, dan data apa yang benar-benar perlu dikirim keluar. Semua itu kami bahas terbuka di awal, dan kami tidak memberi jaminan mutlak yang tidak bisa kami pegang."
+          },
+          {
+            "q": "Apakah AI-nya akan berjalan sendiri tanpa pengawasan?",
+            "a": "Tidak, kecuali Anda memang menginginkannya untuk kasus yang risikonya rendah. Rancangan bakunya menyertakan titik persetujuan manusia pada langkah yang berdampak, dan jejak untuk melihat apa yang sudah dikerjakan."
+          }
+        ]
+      },
+      "final": {
+        "eyebrow": "Langkah berikutnya",
+        "title": "Punya Pekerjaan yang Terasa Layak Dibantu AI?",
+        "body": "Ceritakan pekerjaan berulang yang paling memakan waktu di bisnis Anda. Kita periksa bersama apakah AI benar-benar jawabannya — dan kalau bukan, kami akan bilang.",
+        "cta": "Konsultasikan Use Case AI",
+        "ctaSecondary": "Lihat Layanan KRAMA"
+      }
+    }
   }
 }

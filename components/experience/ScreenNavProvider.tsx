@@ -9,7 +9,7 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import { screenFromPath, screenPath, type ScreenId } from "@/lib/screens";
+import { isScreenPath, screenFromPath, screenPath, type ScreenId } from "@/lib/screens";
 
 /** Must match the CSS transition duration on `.screen-pane` in globals.css. */
 const TRANSITION_MS = 700;
@@ -40,9 +40,16 @@ export function ScreenNavProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     if (prevPathRef.current === pathname) return;
-    const left = screenFromPath(prevPathRef.current);
+    const leftPath = prevPathRef.current;
     prevPathRef.current = pathname;
-    setPrevious(left);
+    // Arriving from a Samarinda landing page there is no screen to animate
+    // out — `screenFromPath` would answer "home" and the stage would fade a
+    // Home screen the visitor never saw.
+    if (!isScreenPath(leftPath)) {
+      setPrevious(null);
+      return;
+    }
+    setPrevious(screenFromPath(leftPath));
     clearTimeout(clearTimerRef.current);
     clearTimerRef.current = setTimeout(() => setPrevious(null), TRANSITION_MS);
     return () => clearTimeout(clearTimerRef.current);

@@ -29,6 +29,16 @@ export const analyticsEnabled = GA_MEASUREMENT_ID !== "";
  *   language_change  the ID/EN switch
  *   origin_skip      someone chose to skip the opening
  *   origin_complete  the opening ran its course — engagement, not conversion
+ *
+ * The three `seo_*` events belong to the Samarinda landing pages. They are
+ * separate from the events above rather than folded into them because the
+ * question they answer is different: not "did anyone contact us" but "did
+ * the page that search sent them to do its job". Mixing the two would make
+ * the brand site and the landing pages indistinguishable in the report.
+ *
+ *   seo_service_cta_click  a call to action on a landing page
+ *   seo_portfolio_click    a project opened from a landing page
+ *   seo_contact_click      a landing page visitor reaching for contact
  */
 export type AnalyticsEvent =
   | "project_start"
@@ -38,7 +48,23 @@ export type AnalyticsEvent =
   | "map_click"
   | "language_change"
   | "origin_skip"
-  | "origin_complete";
+  | "origin_complete"
+  | "seo_service_cta_click"
+  | "seo_portfolio_click"
+  | "seo_contact_click";
+
+/**
+ * Which landing page an `seo_*` event came from. Sent as `service`, and
+ * closed to these three so a fourth page cannot quietly invent a value the
+ * report does not know how to group.
+ */
+export type LandingService = "website" | "application" | "ai";
+
+/** Where on a landing page a call to action sat. */
+export type CtaLocation = "hero" | "sticky" | "section" | "faq" | "final";
+
+/** What the visitor was sent to. */
+export type DestinationType = "whatsapp" | "phone" | "internal" | "external";
 
 /** Where in the interface an interaction happened. */
 export type EventSource =

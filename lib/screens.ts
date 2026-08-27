@@ -21,6 +21,16 @@ export function screenPath(id: ScreenId): string {
   return screenPathMap[id];
 }
 
+/**
+ * Whether a URL belongs to the one-screen stage at all. The Samarinda landing
+ * pages (see `lib/landing.ts`) do not, and `screenFromPath` cannot say so —
+ * it answers "home" for everything it does not recognise, which would make
+ * the stage animate the Home screen out of a page that was never showing it.
+ */
+export function isScreenPath(pathname: string): boolean {
+  return Object.values(screenPathMap).includes(pathname);
+}
+
 export function screenFromPath(pathname: string): ScreenId {
   const entry = (Object.entries(screenPathMap) as [ScreenId, string][]).find(
     ([, path]) => path === pathname,

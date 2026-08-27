@@ -11,8 +11,6 @@ import { serviceIds } from "@/lib/data";
  * already read on the page.
  *
  * Deliberately absent:
- *   logo        no logo asset exists; the wordmark is type, and the gunungan
- *               and stage artwork are not an organisation mark
  *   sameAs      KRAMA has no official public profiles to point at
  *   foundingDate, numberOfEmployees, aggregateRating, priceRange, awards
  *               none of it is known, so none of it is claimed
@@ -29,6 +27,10 @@ export function organizationJsonLd() {
     alternateName: site.descriptor,
     url: site.url,
     description: site.description,
+    // Added in Phase 5A, when a real mark finally existed. Absolute, because
+    // a crawler reading this JSON has no page to resolve a relative path
+    // against. 512x512 is the square Google asks for.
+    logo: `${site.url}/brand/krama-icon-512.png`,
     telephone: `+${contact.phoneIntl}`,
     address: {
       "@type": "PostalAddress",
@@ -37,10 +39,17 @@ export function organizationJsonLd() {
       addressRegion: id.contact.region,
       addressCountry: "ID",
     },
-    areaServed: {
-      "@type": "Country",
-      name: contact.country,
-    },
+    /*
+     * Both, and in this order. Samarinda is where KRAMA sits and where its
+     * local-search pages compete; Indonesia is the honest outer bound, since
+     * the work does not require meeting in person. Naming only the country
+     * would waste the specificity; naming only the city would claim a limit
+     * that is not true.
+     */
+    areaServed: [
+      { "@type": "City", name: contact.city },
+      { "@type": "Country", name: contact.country },
+    ],
     hasOfferCatalog: {
       "@type": "OfferCatalog",
       name: id.services.title,
@@ -53,5 +62,59 @@ export function organizationJsonLd() {
         },
       })),
     },
+  };
+}
+
+/**
+ * A landing page's `Service`, tied back to the Organization above by `@id`
+ * rather than repeating the company's details on every page.
+ *
+ * `areaServed` is the city here, not the country: these pages exist to answer
+ * a Samarinda search, and that is the claim they make.
+ *
+ * No `offers`, no `priceRange`: KRAMA quotes per scope, and inventing a
+ * number to satisfy an optional property would be a lie a crawler repeats.
+ */
+export function serviceJsonLd({
+  name,
+  description,
+  path,
+  serviceType,
+}: {
+  name: string;
+  description: string;
+  path: string;
+  serviceType: string;
+}) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "@id": `${site.url}${path}#service`,
+    name,
+    description,
+    serviceType,
+    url: `${site.url}${path}`,
+    provider: { "@id": `${site.url}/#organization` },
+    areaServed: { "@type": "City", name: contact.city },
+  };
+}
+
+/**
+ * The trail shown above a landing page's headline, repeated for crawlers.
+ *
+ * Only ever emitted alongside the visible breadcrumb it describes — schema
+ * that claims a hierarchy the page does not show is the kind of mismatch
+ * Google penalises rather than rewards.
+ */
+export function breadcrumbJsonLd(trail: { name: string; path: string }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: trail.map((crumb, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: crumb.name,
+      item: `${site.url}${crumb.path === "/" ? "" : crumb.path}`,
+    })),
   };
 }

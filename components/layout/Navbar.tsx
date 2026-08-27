@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { site } from "@/lib/site";
 import { useT, buildWhatsappLink } from "@/lib/i18n";
@@ -13,6 +14,13 @@ const NAV_SCREENS: ScreenId[] = ["work", "services", "ai", "about", "contact"];
 
 export function Navbar() {
   const { current, navigate } = useScreenNav();
+  /*
+   * The real URL, not `screenPath(current)`. The screen registry answers
+   * "home" for any route it does not own, so on a Samarinda landing page the
+   * navbar's CTA was reporting `page_path: "/"` — which would have credited
+   * the homepage for every conversion those pages earn.
+   */
+  const pathname = usePathname();
   const t = useT();
   const [menuOpen, setMenuOpen] = useState(false);
   const [lifted, setLifted] = useState(false);
@@ -110,7 +118,7 @@ export function Navbar() {
 
           <a
             href={waHref}
-            onClick={() => trackEvent("project_start", { source: "navbar", page_path: screenPath(current) })}
+            onClick={() => trackEvent("project_start", { source: "navbar", page_path: pathname })}
             target="_blank"
             rel="noopener noreferrer"
             className="border-ink-line text-ivory hover:border-gold hover:text-gold border px-5 py-2.5 font-mono text-[0.72rem] tracking-[0.2em] uppercase transition-colors duration-400"
@@ -159,7 +167,7 @@ export function Navbar() {
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => {
-                trackEvent("project_start", { source: "navbar", page_path: screenPath(current) });
+                trackEvent("project_start", { source: "navbar", page_path: pathname });
                 setMenuOpen(false);
               }}
               className="border-ink-line text-ivory hover:border-gold hover:text-gold inline-flex min-h-12 items-center border px-5 font-mono text-[0.75rem] tracking-[0.2em] uppercase transition-colors"

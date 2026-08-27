@@ -94,7 +94,20 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <LocaleProvider>
           <ScreenNavProvider>
             <Navbar />
-            <main id="main" className="flex-1">
+            {/*
+              `min-h-0` is load-bearing, not decoration. A flex item defaults
+              to `min-height: auto`, which refuses to shrink below its own
+              content — so a tall page grew `main` past the viewport, and
+              since `body` is `overflow: hidden` (globals.css, the one-screen
+              model) everything below the fold was clipped and unreachable.
+              Capping it here is what lets `.screen-scroll` resolve its
+              `height: 100%` against the viewport and actually scroll.
+
+              The one-viewport screens never revealed this because their
+              content fits; the Samarinda landing pages are the first routes
+              tall enough to hit it.
+            */}
+            <main id="main" className="min-h-0 flex-1">
               {children}
             </main>
             <OriginOverlay />

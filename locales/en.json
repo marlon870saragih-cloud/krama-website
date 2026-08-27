@@ -229,5 +229,456 @@
   "language": {
     "id": "ID",
     "en": "EN"
+  },
+  "landing": {
+    "common": {
+      "home": "Home",
+      "services": "Services",
+      "portfolioTitle": "What We Have Built",
+      "portfolioAll": "See all work",
+      "visitSite": "Visit website",
+      "faqTitle": "Frequently Asked Questions",
+      "alsoTitle": "Other KRAMA Services",
+      "contactPage": "Contact page",
+      "inDevelopment": "In development"
+    },
+    "website": {
+      "eyebrow": "Services · Samarinda",
+      "h1": "Website Development in Samarinda",
+      "lead": "KRAMA builds websites for companies and businesses in Samarinda — not just a tidy surface, but a page that explains what you do clearly, reads well on a phone, and is ready to take part in how you win new work.",
+      "crumb": "Website Development Samarinda",
+      "ctaPrimary": "Discuss Your Website",
+      "ctaSecondary": "See Portfolio",
+      "problem": {
+        "title": "A Website Is More Than a Surface",
+        "intro": "Some businesses already have a website; others get by on social media alone. Both can lose the same customer at the same moment: when someone is already looking, but finds no reason to get in touch.",
+        "items": [
+          {
+            "title": "Relying on social media alone",
+            "body": "Posts sink within days, and a serious prospect has no single place to read what you actually offer."
+          },
+          {
+            "title": "Business details are hard to find",
+            "body": "The number to call, the address, the scope of what you do — scattered across several places, or missing entirely."
+          },
+          {
+            "title": "The design has aged",
+            "body": "A site that looks years old makes people hesitate, especially while they are comparing several providers at once."
+          },
+          {
+            "title": "Pages are slow to open",
+            "body": "Every extra second of loading is an invitation for the visitor to go back to the results and open someone else."
+          },
+          {
+            "title": "Awkward on a phone",
+            "body": "Most visitors arrive on a small screen. Text that has to be pinched before it can be read gets abandoned."
+          },
+          {
+            "title": "No clear next step",
+            "body": "The visitor is interested, but finds no obvious button, number, or sentence telling them how to continue."
+          },
+          {
+            "title": "It exists, but it does not work",
+            "body": "The site is live and maintained, yet has never produced a single business conversation."
+          }
+        ]
+      },
+      "offer": {
+        "title": "Websites We Can Build",
+        "intro": "The five shapes most often needed. Which one fits usually becomes clear only after we talk about what you want it to achieve.",
+        "items": [
+          {
+            "title": "Company Profile",
+            "body": "For companies that need a professional digital presence: profile, services, credentials, and how to make contact, all in one orderly place."
+          },
+          {
+            "title": "Landing Page",
+            "body": "One focused page for a campaign, a product, or a specific offer — arranged to lead the visitor toward a single action rather than ten options."
+          },
+          {
+            "title": "Corporate Website",
+            "body": "For companies with more layered information: several service lines, several divisions, and a high bar for credibility."
+          },
+          {
+            "title": "Business Website",
+            "body": "For small businesses and growing companies — complete enough to be trusted, compact enough to maintain yourself."
+          },
+          {
+            "title": "Custom Web Application",
+            "body": "When the need outgrows an ordinary website: calculations, user accounts, or a workflow that has to run inside the page itself."
+          }
+        ]
+      },
+      "process": {
+        "title": "From Idea to Live Website",
+        "intro": "Five steps. The first one is not design, and that is deliberate — a website that works starts with understanding the business.",
+        "steps": [
+          {
+            "label": "Discovery",
+            "body": "We start with the business: who you serve, what makes people choose you, and what this website is genuinely meant to achieve."
+          },
+          {
+            "label": "Requirement",
+            "body": "Setting the page structure, the content needed, and the features that will actually be used — before a line of code is written."
+          },
+          {
+            "label": "Design",
+            "body": "Designing a look that follows your business's character, not a template already worn by hundreds of other sites."
+          },
+          {
+            "label": "Development",
+            "body": "Building it: clean at every screen size, light to open, and structured so search engines can read it."
+          },
+          {
+            "label": "Launch & Handover",
+            "body": "Domain setup, final testing, then handover — including how to look after it once we are done."
+          }
+        ]
+      },
+      "why": {
+        "title": "Why Build Your Website with KRAMA?",
+        "items": [
+          {
+            "title": "Design and engineering decided together",
+            "body": "How it looks and how it is built are settled at the same table, so the result does not compromise on either side."
+          },
+          {
+            "title": "Built to fit, not from a template",
+            "body": "The page structure follows the way your business explains itself, rather than the other way round."
+          },
+          {
+            "title": "Small screens tested first",
+            "body": "Not merely labelled responsive. The narrowest phone sizes are each checked before release."
+          },
+          {
+            "title": "A technical base ready for search",
+            "body": "Metadata, heading structure, sitemap, and speed are considered from the start — not patched on after the site is already live."
+          },
+          {
+            "title": "Able to connect to other systems",
+            "body": "Where it is genuinely needed, the site can be wired to tools you already use through their APIs."
+          },
+          {
+            "title": "Can grow into an application or an AI system",
+            "body": "When the need expands, the same team can carry it forward instead of you starting over with someone else."
+          }
+        ]
+      },
+      "local": {
+        "title": "A Technology Partner for Businesses in Samarinda",
+        "body1": "KRAMA is based in Samarinda, East Kalimantan. For clients in the same city, requirements can be worked through in person rather than across layers of scheduled calls. Our work so far includes a company operating in East Kalimantan's maritime sector.",
+        "body2": "That said, our way of working does not depend on meeting face to face. Some projects run entirely through remote conversation, and that holds for clients inside and outside Samarinda alike."
+      },
+      "faq": {
+        "items": [
+          {
+            "q": "What does a website cost?",
+            "a": "Cost follows scope: how many pages are needed, how much content has to be prepared, whether anything integrates with another system, and how far the design is made bespoke. That is why we publish no price list — a number only means something once the requirement is clear. Tell us the plan and we will work out an estimate."
+          },
+          {
+            "q": "How long does it take?",
+            "a": "It depends on scope and complexity, and on how quickly content and feedback arrive from your side. We would rather give a schedule after the Requirement stage than quote a figure up front that we may not be able to keep."
+          },
+          {
+            "q": "Will it work well on a phone?",
+            "a": "Yes. Every page is built to adapt to the screen width, and we test across the range of phone sizes people actually use — not just one reference size."
+          },
+          {
+            "q": "Will it show up on Google?",
+            "a": "We prepare the technical base: a page structure search engines can read, correct metadata, a sitemap, and pages that are not blocked from indexing. That makes your site worth considering. Where it ranks is decided by Google on many other factors, including competition and the content itself, so we do not promise a particular position."
+          },
+          {
+            "q": "Does KRAMA only serve Samarinda?",
+            "a": "No. Samarinda is where we are based and our primary market, but the work does not require being in the same city. Some projects run entirely remotely."
+          },
+          {
+            "q": "Can this website later grow into an application or an AI system?",
+            "a": "It can be planned for from the start. If you already expect to head that way, we can choose a structure that keeps the door open. KRAMA also builds business applications and AI solutions, so the continuation does not have to change hands."
+          }
+        ]
+      },
+      "final": {
+        "eyebrow": "Next step",
+        "title": "Ready to Build a Website for Your Business?",
+        "body": "Tell us about your business and what you want it to achieve. From there we will help decide which shape of website makes sense — including if it turns out a website is not what you need.",
+        "cta": "Talk to KRAMA",
+        "ctaSecondary": "See Our Work"
+      }
+    },
+    "application": {
+      "eyebrow": "Services · Samarinda",
+      "h1": "Application Development in Samarinda",
+      "lead": "KRAMA builds business systems designed around how your company actually works — not off-the-shelf software that makes your team bend to someone else's workflow.",
+      "crumb": "Application Development Samarinda",
+      "ctaPrimary": "Discuss Your System",
+      "ctaSecondary": "See the Case",
+      "positioning": {
+        "title": "More Than Just Building an App",
+        "intro": "What we build usually starts from one question: which work takes the most time without adding value? The answer shapes the system.",
+        "items": [
+          {
+            "title": "Internal application",
+            "body": "Used by your own team to run the daily work that currently moves between spreadsheets, messages, and files."
+          },
+          {
+            "title": "Operational dashboard",
+            "body": "One screen that answers management's questions without waiting for someone to compile a summary first."
+          },
+          {
+            "title": "Workflow system",
+            "body": "Work that passes between people or divisions, with its status visible at every stage."
+          },
+          {
+            "title": "Document management",
+            "body": "Documents with a lifecycle — created, reviewed, approved, archived — along with a record of who did what."
+          },
+          {
+            "title": "Customer portal",
+            "body": "Somewhere your clients can see the status of their work or submit data themselves, without being asked back and forth."
+          },
+          {
+            "title": "System integration",
+            "body": "Connecting the tools you already use so the same data does not have to be entered twice."
+          }
+        ]
+      },
+      "problem": {
+        "title": "When Spreadsheets and Manual Steps Start to Bind",
+        "intro": "A spreadsheet is a fine tool, up to a point. The signs that the point has passed usually look like this.",
+        "items": [
+          {
+            "title": "The same data typed repeatedly",
+            "body": "One piece of information entered in several places, and sooner or later the three of them disagree."
+          },
+          {
+            "title": "Information scattered",
+            "body": "Some in a spreadsheet, some in a chat group, some held only in one person's memory."
+          },
+          {
+            "title": "Reports assembled by hand",
+            "body": "Every period, somebody spends their time copying and tidying rather than analysing."
+          },
+          {
+            "title": "Hard to see work in progress",
+            "body": "A question as simple as \"where has it got to?\" takes several messages before it is answered."
+          },
+          {
+            "title": "Repetitive administrative work",
+            "body": "The same task done the same way every day, never able to be handed to a system."
+          },
+          {
+            "title": "Broken handovers",
+            "body": "Passing work between stages depends on someone remembering to tell the next person."
+          },
+          {
+            "title": "Management loses the picture",
+            "body": "Decisions get made from the last available summary rather than from today's actual position."
+          }
+        ]
+      },
+      "proof": {
+        "title": "A Real Example: Maritim Suite",
+        "body1": "Maritim Suite is a digital platform we built for maritime operations — designed to handle documents, port calls, vessel data, and operational workflow in one place.",
+        "body2": "A project like this shows the kind of work we mean: a system arranged around the process that genuinely runs on the ground, rather than a generic module installed and then forced to fit. The operational detail and the data inside it belong to the client, so what we can show here is limited to the shape of it.",
+        "cta": "See it on the Work page"
+      },
+      "process": {
+        "title": "How We Build a System",
+        "intro": "Six stages, and new code begins at the fourth. That order is what separates a custom system from installing a template.",
+        "steps": [
+          {
+            "label": "Understand",
+            "body": "Sitting with the people who do the work every day, not only with whoever asked for the system."
+          },
+          {
+            "label": "Map",
+            "body": "Drawing the workflow as it really is — including the exceptions and shortcuts everyone uses but nobody wrote down."
+          },
+          {
+            "label": "Design",
+            "body": "Designing the data structure and the screens, then reviewing them with you before anything is built."
+          },
+          {
+            "label": "Build",
+            "body": "Building in stages, starting with whichever part hurts most while it stays manual."
+          },
+          {
+            "label": "Test",
+            "body": "Tested with real data and real scenarios from your work, not only with tidy examples."
+          },
+          {
+            "label": "Deploy",
+            "body": "Put into use, then revisited — because the real requirement often only becomes visible once the system is running."
+          }
+        ]
+      },
+      "faq": {
+        "items": [
+          {
+            "q": "How is a custom application different from off-the-shelf software?",
+            "a": "Off-the-shelf software is faster to set up and usually cheaper at the start, but its workflow is already decided by whoever made it. A custom application is built around your process, including the parts that are unusual. If your process is genuinely standard, off-the-shelf is often the more sensible choice — and we will say so if that is the conclusion."
+          },
+          {
+            "q": "Will the application be web-based?",
+            "a": "Usually, yes. A web-based application opens on a computer or a phone without installation, and updates happen in one place. If the requirement demands something else, that is part of what we work out at the start."
+          },
+          {
+            "q": "Can it connect to other applications?",
+            "a": "It can, as long as that application offers an API or another accessible way to exchange data. What has to be checked first is what the system on the other side genuinely permits — we verify that before promising an integration."
+          },
+          {
+            "q": "How is the cost determined?",
+            "a": "By scope: how many workflows it covers, how intricate the business rules are, how many different user roles exist, and what integrations are needed. The mapping stage is usually what makes an honest number possible."
+          },
+          {
+            "q": "Can it be built in stages?",
+            "a": "That is exactly what we recommend. Start with the single workflow that costs you most, use it, then extend based on what turns out to be needed. Building everything at once means guessing about too much too early."
+          },
+          {
+            "q": "Can KRAMA build an operational dashboard?",
+            "a": "Yes, and it is one of the most requested shapes. What determines its quality is not the charts but whether the data feeding it is clean — so we usually sort out the data flow first."
+          }
+        ]
+      },
+      "final": {
+        "eyebrow": "Next step",
+        "title": "Is a Process Starting to Feel Too Manual?",
+        "body": "Tell us which work eats the most time. Sometimes the answer really is a system; sometimes fixing the process is enough — and it is better to know which before building anything.",
+        "cta": "Talk to KRAMA",
+        "ctaSecondary": "See Our Work"
+      }
+    },
+    "ai": {
+      "eyebrow": "Services · Samarinda",
+      "h1": "AI Solutions for Businesses in Samarinda",
+      "lead": "KRAMA helps businesses use AI for real work — reading documents, finding information in company archives, preparing drafts, running the steps that are currently done by hand. Not simply pinning a chatbot to the corner of a screen.",
+      "crumb": "AI Solutions Samarinda",
+      "ctaPrimary": "Discuss an AI Use Case",
+      "ctaSecondary": "See Our Work",
+      "positioning": {
+        "title": "AI That Actually Does Something",
+        "intro": "The question is not \"which AI should we use\" but \"which work is worth helping\". The shapes that most often make sense:",
+        "items": [
+          {
+            "title": "Reading and structuring documents",
+            "body": "Pulling information out of documents whose format is never quite the same, and turning it into data you can use."
+          },
+          {
+            "title": "Finding answers in company archives",
+            "body": "Staff ask in ordinary language; the system finds the answer in approved internal documents."
+          },
+          {
+            "title": "Helping answer customer questions",
+            "body": "Repeated questions get answered first; anything unusual is passed to a person."
+          },
+          {
+            "title": "Drafting documents",
+            "body": "Reports, summaries, or letters with a repeating structure get a draft prepared for a human to check."
+          },
+          {
+            "title": "Running multi-step work",
+            "body": "Several steps of a task strung into one process that runs under supervision."
+          },
+          {
+            "title": "AI inside a system you already have",
+            "body": "AI capability added to the application you already use, rather than becoming yet another separate app."
+          }
+        ]
+      },
+      "agentic": {
+        "title": "What Is Agentic AI?",
+        "intro": "The term sounds technical, but the difference is simple once you look at what happens after you type.",
+        "chatbotLabel": "An ordinary chatbot",
+        "chatbotFlow": "Question → Answer",
+        "chatbotBody": "You ask; it answers from what it already knows. It ends there. Useful for explaining, not for doing.",
+        "agentLabel": "An agentic system",
+        "agentFlow": "Goal → Reason → Use tools → Run steps → Result",
+        "agentBody": "You give it a goal. It breaks that into steps, pulls the data it needs from the systems it is allowed to reach, works through the stages, then returns the result.",
+        "note": "The important part: \"runs steps\" does not mean free to do anything. Access rights, business rules, and the points where a human must approve first are part of how the system is designed — and those are decided with you, not left to the model."
+      },
+      "consult": {
+        "title": "Start From the Business Problem, Not From AI",
+        "intro": "AI projects that fail usually start from the technology. We start from the work, and stop if AI turns out not to be the answer.",
+        "steps": [
+          {
+            "label": "Find the repeated work",
+            "body": "Look for tasks that are frequent, patterned, and time-consuming — that is where AI has the best chance."
+          },
+          {
+            "label": "Map the data sources",
+            "body": "Where the needed information lives, in what form, and who has authority over it."
+          },
+          {
+            "label": "Identify systems and tools",
+            "body": "Which applications have to be touched, and what they genuinely permit."
+          },
+          {
+            "label": "Define access rights",
+            "body": "What may be read, what may be changed, and what must not be touched at all."
+          },
+          {
+            "label": "Set the human approval points",
+            "body": "Which decisions still have to pass a person before they are carried out."
+          },
+          {
+            "label": "Build a prototype",
+            "body": "A small version that can be tried against real work, rather than a presentation."
+          },
+          {
+            "label": "Evaluate",
+            "body": "Tested against the hard cases, not only the easy ones. If it is not good enough yet, that shows up here."
+          },
+          {
+            "label": "Deploy",
+            "body": "Rolled out gradually, under supervision, and reviewed again once it has been running."
+          }
+        ]
+      },
+      "proof": {
+        "title": "A Real Example: Salindia",
+        "body1": "Salindia is an AI-based presentation generator we built — it helps turn data and source material into professional presentations.",
+        "body2": "We name it here because its shape is exactly what is described above: AI doing one clear, repeating job, with a result a human still checks before it is used.",
+        "cta": "Visit Salindia"
+      },
+      "faq": {
+        "items": [
+          {
+            "q": "What is the difference between a chatbot and an AI agent?",
+            "a": "A chatbot answers questions. An AI agent takes a goal, breaks it into steps, uses the tools or data it is permitted to reach, then works through those steps. A chatbot explains; an agent does."
+          },
+          {
+            "q": "Can AI use our company data?",
+            "a": "It can, and that is where the value is. What has to be settled first is which data may be reached, by whom, and through what route. Those limits are designed at the start, not added after the system is running."
+          },
+          {
+            "q": "Can it connect to the applications we already use?",
+            "a": "As long as those applications offer an API or another legitimate way in, yes. We check feasibility before promising it — some systems restrict access in ways that only appear once you try."
+          },
+          {
+            "q": "Should every process be automated?",
+            "a": "No. Work that happens rarely, whose rules change often, or where a mistake is expensive is frequently better left with people. Part of the value of the consultation stage is ruling out the candidates that do not qualify."
+          },
+          {
+            "q": "How does KRAMA decide which use case is right?",
+            "a": "By weighing four things: how often the work happens, how clear its rules are, how available the data is, and how much it costs if the result is wrong. The best candidates are usually frequent, patterned, well-supplied with data, and correctable when they slip."
+          },
+          {
+            "q": "Is our company data safe?",
+            "a": "Safety is decided by the design, not by a label. What determines it is where the system runs, which model provider is used and what its data-retention terms say, how access rights are set, and what data genuinely needs to leave your side at all. We discuss all of that openly at the start, and we do not offer absolute guarantees we cannot stand behind."
+          },
+          {
+            "q": "Will the AI run on its own without supervision?",
+            "a": "No, unless you specifically want that for a low-risk case. The default design includes human approval at any step that has consequences, plus a record so you can see what it has done."
+          }
+        ]
+      },
+      "final": {
+        "eyebrow": "Next step",
+        "title": "Have Work That Feels Worth Handing to AI?",
+        "body": "Tell us about the repeated work that eats the most time in your business. We will look together at whether AI is genuinely the answer — and if it is not, we will say so.",
+        "cta": "Discuss an AI Use Case",
+        "ctaSecondary": "See KRAMA Services"
+      }
+    }
   }
 }
